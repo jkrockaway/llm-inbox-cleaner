@@ -6,11 +6,13 @@ def main() -> None:
     emails = get_recent_emails(limit=5)
 
     for email in emails:
-        label = classify_email(email)
+        classification = classify_email(email)
 
         print("=" * 50)
         print(f"Subject: {email.subject}")
-        print(f"Suggested label: {label}")
+        print(f"Category: {classification.category}")
+        print(f"Confidence: {classification.confidence}")
+        print(f"Reason: {classification.reason}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+from googleapiclient.discovery import Resource
+
+
+def get_or_create_label(
+    service: Resource,
+    label_name: str,
+) -> str:
+    """Find a Gmail label or create it if it does not exist."""
+
+    labels = service.users().labels().list(userId="me").execute().get("labels", [])
+
+    for label in labels:
+        if label["name"] == label_name:
+            return label["id"]
+
+    created_label = (
+        service.users()
+        .labels()
+        .create(
+            userId="me",
+            body={
+                "name": label_name,
+            },
+        )
+        .execute()
+    )
+
+    return created_label["id"]
+
+
+def apply_label(
+    service: Resource,
+    message_id: str,
+    label_id: str,
+) -> None:
+    """Apply a Gmail label to a message."""
+
+    (
+        service.users()
+        .messages()
+        .modify(
+            userId="me",
+            id=message_id,
+            body={
+                "addLabelIds": [label_id],
+            },
+        )
+        .execute()
+    )

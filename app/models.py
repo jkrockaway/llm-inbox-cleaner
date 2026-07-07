@@ -6,3 +6,9 @@ class Email(BaseModel):
     sender: str
     subject: str
     body: str = ""
+
+
+class Classification(BaseModel):
+    category: str
+    confidence: float
+    reason: str
