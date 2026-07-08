@@ -1,4 +1,5 @@
 from app.config import settings
+from app.constants import MIN_CONFIDENCE
 from app.gmail_client import get_gmail_service, get_recent_emails
 from app.labels import apply_label, get_or_create_label
 from app.llm import classify_email
@@ -17,22 +18,40 @@ def main() -> None:
         print(f"Confidence: {classification.confidence}")
         print(f"Reason: {classification.reason}")
 
-        if settings.dry_run:
-            print(f"DRY RUN: Would apply label '{classification.category}'")
+        if classification.confidence < MIN_CONFIDENCE:
+            review_label_id = get_or_create_label(
+                service,
+                "NEEDS REVIEW",
+            )
+
+            if settings.dry_run:
+                print("DRY RUN: Would apply label 'NEEDS REVIEW'")
+            else:
+                apply_label(
+                    service,
+                    email.id,
+                    review_label_id,
+                )
+
+                print("Applied label: NEEDS REVIEW")
+
             continue
 
-        label_id = get_or_create_label(
+        category_label_id = get_or_create_label(
             service,
             classification.category,
         )
 
-        apply_label(
-            service,
-            email.id,
-            label_id,
-        )
+        if settings.dry_run:
+            print(f"DRY RUN: Would apply label '{classification.category}'")
+        else:
+            apply_label(
+                service,
+                email.id,
+                category_label_id,
+            )
 
-        print(f"Applied label: {classification.category}")
+            print(f"Applied label: {classification.category}")
 
 
 if __name__ == "__main__":

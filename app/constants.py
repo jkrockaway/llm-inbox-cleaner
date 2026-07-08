@@ -9,9 +9,11 @@ LABELS = {
     "Other": "Emails that do not fit any of the other categories",
 }
 
+MIN_CONFIDENCE = 0.99
+
 
 def get_label_names() -> list[str]:
-    """Return the names of all provided labels."""
+    """Return the names of all labels used for classification."""
     return list(LABELS.keys())
 
 

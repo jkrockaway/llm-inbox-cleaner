@@ -47,7 +47,7 @@ def get_gmail_service():
     return service
 
 
-def get_recent_emails(limit: int = 1) -> list[Email]:
+def get_recent_emails(limit: int = 5) -> list[Email]:
     """Retrieve recent emails from Gmail."""
 
     service = get_gmail_service()
