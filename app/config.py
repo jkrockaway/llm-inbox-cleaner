@@ -1,11 +1,29 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    openai_api_key: str
-    dry_run: bool = True
+    openai_api_key: str = Field(alias="OPENAI_API_KEY")
 
-    model_config = SettingsConfigDict(env_file=".env")
+    dry_run: bool = Field(
+        default=True,
+        alias="DRY_RUN",
+    )
+
+    enable_archiving: bool = Field(
+        default=False,
+        alias="ENABLE_ARCHIVING",
+    )
+
+    min_confidence: float = Field(
+        default=0.80,
+        alias="MIN_CONFIDENCE",
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        populate_by_name=True,
+    )
 
 
 settings = Settings()

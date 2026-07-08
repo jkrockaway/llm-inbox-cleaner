@@ -6,10 +6,7 @@ LABELS = {
     "Finance": "Banking, bills, investments, and financial records",
     "Housing": "Apartment, leasing, moving, and building communications",
     "Newsletters": "Recurring newsletters, announcements, and informational content",
-    "Other": "Emails that do not fit any of the other categories",
 }
-
-MIN_CONFIDENCE = 0.99
 
 
 def get_label_names() -> list[str]:

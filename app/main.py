@@ -1,7 +1,6 @@
 from app.config import settings
-from app.constants import MIN_CONFIDENCE
 from app.gmail_client import get_gmail_service, get_recent_emails
-from app.labels import apply_label, get_or_create_label
+from app.labels import apply_label, get_or_create_label, archive_email
 from app.llm import classify_email
 
 
@@ -18,7 +17,7 @@ def main() -> None:
         print(f"Confidence: {classification.confidence}")
         print(f"Reason: {classification.reason}")
 
-        if classification.confidence < MIN_CONFIDENCE:
+        if classification.confidence < settings.min_confidence:
             review_label_id = get_or_create_label(
                 service,
                 "NEEDS REVIEW",
@@ -52,6 +51,18 @@ def main() -> None:
             )
 
             print(f"Applied label: {classification.category}")
+
+        if settings.enable_archiving:
+            if settings.dry_run:
+                print("DRY RUN: Would archive email")
+
+            else:
+                archive_email(
+                    service,
+                    email.id,
+                )
+
+                print("Archived email")
 
 
 if __name__ == "__main__":

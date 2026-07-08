@@ -47,3 +47,23 @@ def apply_label(
         )
         .execute()
     )
+
+
+def archive_email(
+    service: Resource,
+    message_id: str,
+) -> None:
+    """Archive a Gmail message by removing the INBOX label."""
+
+    (
+        service.users()
+        .messages()
+        .modify(
+            userId="me",
+            id=message_id,
+            body={
+                "removeLabelIds": ["INBOX"],
+            },
+        )
+        .execute()
+    )
