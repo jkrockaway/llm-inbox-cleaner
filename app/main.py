@@ -2,11 +2,23 @@ from app.config import settings
 from app.gmail_client import get_gmail_service, get_recent_emails
 from app.labels import apply_label, get_or_create_label, archive_email
 from app.llm import classify_email
+from app.constants import NEEDS_REVIEW_LABEL
 
 
 def main() -> None:
+
+    label_id_cache: dict[str, str] = {}
     service = get_gmail_service()
     emails = get_recent_emails()
+
+    def get_cached_label_id(label_name: str) -> str:
+        if label_name not in label_id_cache:
+            label_id_cache[label_name] = get_or_create_label(
+                service,
+                label_name,
+            )
+
+        return label_id_cache[label_name]
 
     for email in emails:
         classification = classify_email(email)
@@ -18,13 +30,12 @@ def main() -> None:
         print(f"Reason: {classification.reason}")
 
         if classification.confidence < settings.min_confidence:
-            review_label_id = get_or_create_label(
-                service,
-                "NEEDS REVIEW",
+            review_label_id = get_cached_label_id(
+                NEEDS_REVIEW_LABEL,
             )
 
             if settings.dry_run:
-                print("DRY RUN: Would apply label 'NEEDS REVIEW'")
+                print(f"DRY RUN: Would apply label '{NEEDS_REVIEW_LABEL}'")
             else:
                 apply_label(
                     service,
@@ -32,12 +43,11 @@ def main() -> None:
                     review_label_id,
                 )
 
-                print("Applied label: NEEDS REVIEW")
+                print(f"Applied label: {NEEDS_REVIEW_LABEL}")
 
             continue
 
-        category_label_id = get_or_create_label(
-            service,
+        category_label_id = get_cached_label_id(
             classification.category,
         )
 

@@ -8,11 +8,9 @@ LABELS = {
     "Newsletters": "Recurring newsletters, announcements, and informational content",
 }
 
+NEEDS_REVIEW_LABEL = "NEEDS REVIEW"
+
 
 def get_label_names() -> list[str]:
     """Return the names of all labels used for classification."""
     return list(LABELS.keys())
-
-
-if __name__ == "__main__":
-    print(settings.dry_run)
