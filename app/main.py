@@ -1,9 +1,11 @@
 from app.config import settings
-from app.gmail_client import get_recent_emails
+from app.gmail_client import get_gmail_service, get_recent_emails
+from app.labels import apply_label, get_or_create_label
 from app.llm import classify_email
 
 
-def main():
+def main() -> None:
+    service = get_gmail_service()
     emails = get_recent_emails()
 
     for email in emails:
@@ -17,6 +19,20 @@ def main():
 
         if settings.dry_run:
             print(f"DRY RUN: Would apply label '{classification.category}'")
+            continue
+
+        label_id = get_or_create_label(
+            service,
+            classification.category,
+        )
+
+        apply_label(
+            service,
+            email.id,
+            label_id,
+        )
+
+        print(f"Applied label: {classification.category}")
 
 
 if __name__ == "__main__":
