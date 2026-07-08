@@ -1,23 +1,29 @@
 from dotenv import load_dotenv
 from openai import OpenAI
+from app.constants import LABELS
 from app.models import Classification, Email
-from app.constants import LABELS, get_label_names
+
 
 load_dotenv()
 
 client = OpenAI()
 
-label_descriptions = "\n".join(
-    [f"{label}: {LABELS[label]}" for label in get_label_names()]
-)
 
-system_prompt = (
-    "You classify emails into exactly one category.\n\n"
-    "Available categories:\n"
-    f"{label_descriptions}\n\n"
-    "Return JSON with exactly these fields: "
-    "category, confidence, reason."
-)
+def build_classification_prompt() -> str:
+    """Build the category instructions dynamically."""
+
+    categories = "\n".join(
+        [f"- {label}: {description}" for label, description in LABELS.items()]
+    )
+
+    return (
+        "You classify emails into exactly one category.\n\n"
+        "Available categories:\n"
+        f"{categories}\n\n"
+        "Choose the single best category. "
+        "Return JSON with exactly these fields: "
+        "category, confidence, reason."
+    )
 
 
 def classify_email(email: Email) -> Classification:
@@ -29,7 +35,7 @@ def classify_email(email: Email) -> Classification:
         messages=[
             {
                 "role": "system",
-                "content": system_prompt,
+                "content": build_classification_prompt(),
             },
             {
                 "role": "user",
