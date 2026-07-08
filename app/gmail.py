@@ -3,6 +3,7 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
+from app.config import settings
 from app.models import Email
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
@@ -47,7 +48,7 @@ def get_gmail_service():
     return service
 
 
-def get_recent_emails(limit: int = 5) -> list[Email]:
+def get_recent_emails() -> list[Email]:
     """Retrieve recent emails from Gmail."""
 
     service = get_gmail_service()
@@ -57,7 +58,8 @@ def get_recent_emails(limit: int = 5) -> list[Email]:
         .messages()
         .list(
             userId="me",
-            maxResults=limit,
+            q=settings.gmail_query,
+            maxResults=settings.email_limit,
         )
         .execute()
     )

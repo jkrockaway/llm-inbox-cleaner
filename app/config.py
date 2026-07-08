@@ -20,6 +20,16 @@ class Settings(BaseSettings):
         alias="MIN_CONFIDENCE",
     )
 
+    gmail_query: str = Field(
+        default="in:inbox",
+        alias="GMAIL_QUERY",
+    )
+
+    email_limit: int = Field(
+        default=10,
+        alias="EMAIL_LIMIT",
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         populate_by_name=True,
