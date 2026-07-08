@@ -13,3 +13,7 @@ LABELS = {
 def get_label_names() -> list[str]:
     """Return the names of all provided labels."""
     return list(LABELS.keys())
+
+
+if __name__ == "__main__":
+    print(settings.dry_run)

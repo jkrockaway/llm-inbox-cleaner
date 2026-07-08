@@ -1,9 +1,10 @@
+from app.config import settings
 from app.gmail_client import get_recent_emails
 from app.llm import classify_email
 
 
-def main() -> None:
-    emails = get_recent_emails(limit=5)
+def main():
+    emails = get_recent_emails()
 
     for email in emails:
         classification = classify_email(email)
@@ -13,6 +14,9 @@ def main() -> None:
         print(f"Category: {classification.category}")
         print(f"Confidence: {classification.confidence}")
         print(f"Reason: {classification.reason}")
+
+        if settings.dry_run:
+            print(f"DRY RUN: Would apply label '{classification.category}'")
 
 
 if __name__ == "__main__":
