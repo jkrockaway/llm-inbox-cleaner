@@ -28,6 +28,22 @@ def get_or_create_label(
     return created_label["id"]
 
 
+class LabelManager:
+    def __init__(self, service):
+        self.service = service
+        self.cache: dict[str, str] = {}
+
+    def get_label_id(self, label_name: str) -> str:
+
+        if label_name not in self.cache:
+            self.cache[label_name] = get_or_create_label(
+                self.service,
+                label_name,
+            )
+
+        return self.cache[label_name]
+
+
 def apply_label(
     service: Resource,
     message_id: str,

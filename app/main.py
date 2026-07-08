@@ -1,30 +1,24 @@
 from tqdm import tqdm
 from app.config import settings
 from app.gmail import get_gmail_service, get_recent_emails
-from app.labels import apply_label, get_or_create_label, archive_email
+from app.labels import LabelManager, apply_label, archive_email
 from app.llm import classify_email
 from app.logger import logger
-from app.constants import NEEDS_REVIEW_LABEL
+from app.models import ProcessingStats
+from app.processing import determine_processing_decision, format_action
 
 
 def main() -> None:
     service = get_gmail_service()
     emails = get_recent_emails()
 
-    label_id_cache: dict[str, str] = {}
-    processed = 0
-    archived = 0
-    needs_review = 0
-    errors = 0
+    if settings.dry_run:
+        logger.info("Starting application in DRY RUN mode.  No changes will be made.")
+    else:
+        logger.info("Starting application in LIVE mode.")
 
-    def get_cached_label_id(label_name: str) -> str:
-        if label_name not in label_id_cache:
-            label_id_cache[label_name] = get_or_create_label(
-                service,
-                label_name,
-            )
-
-        return label_id_cache[label_name]
+    label_cache = LabelManager(service)
+    stats = ProcessingStats()
 
     for email in tqdm(
         emails,
@@ -33,23 +27,13 @@ def main() -> None:
         try:
             classification = classify_email(email)
 
-            if classification.confidence < settings.min_confidence:
-                label_name = NEEDS_REVIEW_LABEL
-                should_archive = False
-                action = "Needs Review"
-            else:
-                label_name = classification.category
-                should_archive = settings.enable_archiving
+            decision = determine_processing_decision(
+                classification,
+            )
 
-                if should_archive:
-                    action = "Applied Label + Archived"
-                else:
-                    action = "Applied Label"
-
-            if settings.dry_run:
-                action = "Dry Run: " + action
-
-            label_id = get_cached_label_id(label_name)
+            label_id = label_cache.get_label_id(
+                decision.label_name,
+            )
 
             if not settings.dry_run:
                 apply_label(
@@ -58,7 +42,7 @@ def main() -> None:
                     label_id,
                 )
 
-                if should_archive:
+                if decision.should_archive:
                     archive_email(
                         service,
                         email.id,
@@ -68,18 +52,12 @@ def main() -> None:
                 "Email ID=%s | Subject='%s' | Label='%s' | Confidence=%.2f | Action='%s'",
                 email.id,
                 email.subject,
-                label_name,
+                decision.label_name,
                 classification.confidence,
-                action,
+                format_action(decision.action),
             )
 
-            processed += 1
-
-            if label_name == NEEDS_REVIEW_LABEL:
-                needs_review += 1
-
-            if should_archive:
-                archived += 1
+            stats.record(decision)
 
         except Exception:
             logger.exception(
@@ -87,16 +65,28 @@ def main() -> None:
                 email.id,
             )
 
-            errors += 1
+            stats.errors += 1
+
+    logger.info(
+        "Run complete | Mode=%s | Processed=%s | Archived=%s | Needs Review=%s | Errors=%s",
+        "DRY RUN" if settings.dry_run else "LIVE",
+        stats.processed,
+        stats.archived,
+        stats.needs_review,
+        stats.errors,
+    )
 
     print()
     print("=" * 50)
-    print("Run complete!  Stats below.")
+    if settings.dry_run:
+        print("Dry run complete!  Preliminary stats below (no changes made).")
+    else:
+        print("Run complete!  Summary stats below.")
     print("=" * 50)
-    print(f"Processed:     {processed}")
-    print(f"Archived:      {archived}")
-    print(f"Needs Review:  {needs_review}")
-    print(f"Errors:        {errors}")
+    print(f"Processed:     {stats.processed}")
+    print(f"Archived:      {stats.archived}")
+    print(f"Needs Review:  {stats.needs_review}")
+    print(f"Errors:        {stats.errors}")
 
 
 if __name__ == "__main__":
