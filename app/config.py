@@ -61,7 +61,13 @@ settings = Settings()
 
 
 #
-def apply_cli_overrides(args):
+def apply_cli_overrides(
+    dry_run: bool = False,
+    provider: str | None = None,
+    model: str | None = None,
+    limit: int | None = None,
+    archive: bool = False,
+) -> None:
     """
     Does XYZ.
     Args: XYZ
@@ -69,21 +75,21 @@ def apply_cli_overrides(args):
     """
 
     #
-    if args.dry:
+    if dry_run:
         settings.dry_run = True
 
     #
-    if args.provider:
-        settings.llm_provider = args.provider
+    if provider:
+        settings.llm_provider = provider
 
     #
-    if args.model:
-        settings.llm_model = args.model
+    if model:
+        settings.llm_model = model
 
     #
-    if args.limit:
-        settings.email_limit = args.limit
+    if limit is not None:
+        settings.email_limit = limit
 
     #
-    if args.archive:
+    if archive:
         settings.enable_archiving = True

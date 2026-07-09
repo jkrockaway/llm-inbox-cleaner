@@ -1,4 +1,5 @@
 from app.constants import LABELS
+from app.models import Email
 
 
 #

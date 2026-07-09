@@ -1,49 +1,43 @@
-import argparse
+import typer
+from typing import Optional
+from app.config import apply_cli_overrides
+from app.main import run_labeler
+
+#
+app = typer.Typer(help="LLM Inbox Cleaner")
 
 
 #
-def parse_args():
+@app.command()
+def run(
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Run without modifying Gmail."
+    ),
+    provider: Optional[str] = typer.Option(
+        None, "--provider", help="Override LLM provider: local or openai."
+    ),
+    model: Optional[str] = typer.Option(None, "--model", help="Override LLM model."),
+    limit: Optional[int] = typer.Option(
+        None, "--limit", help="Override email processing limit."
+    ),
+    archive: bool = typer.Option(
+        False, "--archive", help="Archive successfully labeled emails."
+    ),
+):
     """
     Does XYZ.
-    Args: XYZ
-    Returns: XYZ
     """
 
-    #
-    parser = argparse.ArgumentParser(description="LLM Inbox Cleaner")
-
-    #
-    parser.add_argument(
-        "--dry",
-        action="store_true",
-        help="Run without modifying Gmail",
+    apply_cli_overrides(
+        dry_run=dry_run,
+        provider=provider,
+        model=model,
+        limit=limit,
+        archive=archive,
     )
+    run_labeler()
 
-    #
-    parser.add_argument(
-        "--provider",
-        choices=["local", "openai"],
-        help="Override LLM provider",
-    )
 
-    #
-    parser.add_argument(
-        "--model",
-        help="Override LLM model",
-    )
-
-    #
-    parser.add_argument(
-        "--limit",
-        type=int,
-        help="Override email processing limit",
-    )
-
-    #
-    parser.add_argument(
-        "--archive",
-        action="store_true",
-        help="Enable archiving of labeled emails",
-    )
-
-    return parser.parse_args()
+#
+if __name__ == "__main__":
+    app()

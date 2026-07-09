@@ -1,6 +1,5 @@
 from tqdm import tqdm
-from app.cli import parse_args
-from app.config import settings, apply_cli_overrides
+from app.config import settings
 from app.display import print_run_configuration, print_run_statistics
 from app.gmail import get_gmail_service, get_recent_emails
 from app.labels import LabelManager, apply_label, archive_email
@@ -11,11 +10,9 @@ from app.processing import determine_processing_decision, format_action
 
 
 #
-def main() -> None:
+def run_labeler() -> None:
 
     #
-    args = parse_args()
-    apply_cli_overrides(args)
     print_run_configuration()
 
     #
@@ -103,6 +100,11 @@ def main() -> None:
         stats.needs_review,
         stats.errors,
     )
+
+
+#
+def main() -> None:
+    run_labeler()
 
 
 #

@@ -5,30 +5,101 @@ from app.models import Classification
 from app.processing import determine_processing_decision, format_action
 
 
-def test_high_confidence_archives_email(monkeypatch):
-
-    monkeypatch.setattr(
-        settings,
-        "min_confidence",
-        0.80,
-    )
-
-    monkeypatch.setattr(
-        settings,
-        "enable_archiving",
-        True,
-    )
+#
+def test_low_confidence_email_goes_to_needs_review(monkeypatch):
+    monkeypatch.setattr(settings, "min_confidence", 0.80)
+    monkeypatch.setattr(settings, "enable_archiving", True)
 
     classification = Classification(
-        category="Orders & Receipts",
+        category="Finance",
+        confidence=0.50,
+        reason="Low confidence classification",
+    )
+
+    decision = determine_processing_decision(classification)
+
+    assert decision.label_name == NEEDS_REVIEW_LABEL
+    assert decision.should_archive is False
+    assert decision.action == "Needs Review"
+
+
+#
+def test_high_confidence_email_is_archived_when_archiving_enabled(monkeypatch):
+    monkeypatch.setattr(settings, "min_confidence", 0.80)
+    monkeypatch.setattr(settings, "enable_archiving", True)
+
+    classification = Classification(
+        category="Finance",
         confidence=0.95,
-        reason="Purchase confirmation",
+        reason="Bank statement email",
     )
 
-    decision = determine_processing_decision(
-        classification,
-    )
+    decision = determine_processing_decision(classification)
 
-    assert decision.label_name == "Orders & Receipts"
+    assert decision.label_name == "Finance"
     assert decision.should_archive is True
     assert decision.action == "Applied Label + Archived"
+
+
+#
+def test_high_confidence_email_is_not_archived_when_archiving_disabled(monkeypatch):
+    monkeypatch.setattr(settings, "min_confidence", 0.80)
+    monkeypatch.setattr(settings, "enable_archiving", False)
+
+    classification = Classification(
+        category="Personal",
+        confidence=0.95,
+        reason="Message from a friend",
+    )
+
+    decision = determine_processing_decision(classification)
+
+    assert decision.label_name == "Personal"
+    assert decision.should_archive is False
+    assert decision.action == "Applied Label"
+
+
+#
+def test_format_action_prefixes_dry_run_when_enabled(monkeypatch):
+    monkeypatch.setattr(settings, "dry_run", True)
+
+    assert format_action("Applied Label") == "Dry Run: Applied Label"
+
+
+#
+def test_format_action_does_not_change_action_when_dry_run_disabled(monkeypatch):
+    monkeypatch.setattr(settings, "dry_run", False)
+
+    assert format_action("Applied Label") == "Applied Label"
+
+
+#
+@pytest.mark.parametrize(
+    ("confidence", "expected_label", "expected_should_archive", "expected_action"),
+    [
+        (0.89, NEEDS_REVIEW_LABEL, False, "Needs Review"),
+        (0.90, "Finance", True, "Applied Label + Archived"),
+        (0.91, "Finance", True, "Applied Label + Archived"),
+    ],
+)
+def test_processing_decision_confidence_threshold_boundary(
+    monkeypatch,
+    confidence,
+    expected_label,
+    expected_should_archive,
+    expected_action,
+):
+    monkeypatch.setattr(settings, "min_confidence", 0.90)
+    monkeypatch.setattr(settings, "enable_archiving", True)
+
+    classification = Classification(
+        category="Finance",
+        confidence=confidence,
+        reason="Boundary test",
+    )
+
+    decision = determine_processing_decision(classification)
+
+    assert decision.label_name == expected_label
+    assert decision.should_archive is expected_should_archive
+    assert decision.action == expected_action
