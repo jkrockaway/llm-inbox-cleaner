@@ -1,5 +1,7 @@
 from tqdm import tqdm
-from app.config import settings
+from app.cli import parse_args
+from app.config import settings, apply_cli_overrides
+from app.display import print_run_configuration, print_run_statistics
 from app.gmail import get_gmail_service, get_recent_emails
 from app.labels import LabelManager, apply_label, archive_email
 from app.llm import classify_email
@@ -9,6 +11,11 @@ from app.processing import determine_processing_decision, format_action
 
 
 def main() -> None:
+    args = parse_args()
+    apply_cli_overrides(args)
+
+    print_run_configuration()
+
     service = get_gmail_service()
     emails = get_recent_emails()
 
@@ -76,17 +83,12 @@ def main() -> None:
         stats.errors,
     )
 
-    print()
-    print("=" * 50)
-    if settings.dry_run:
-        print("Dry run complete!  Preliminary stats below (no changes made).")
-    else:
-        print("Run complete!  Summary stats below.")
-    print("=" * 50)
-    print(f"Processed:     {stats.processed}")
-    print(f"Archived:      {stats.archived}")
-    print(f"Needs Review:  {stats.needs_review}")
-    print(f"Errors:        {stats.errors}")
+    print_run_statistics(
+        stats.processed,
+        stats.archived,
+        stats.needs_review,
+        stats.errors,
+    )
 
 
 if __name__ == "__main__":

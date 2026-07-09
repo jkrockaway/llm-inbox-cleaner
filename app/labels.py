@@ -5,7 +5,6 @@ def get_or_create_label(
     service: Resource,
     label_name: str,
 ) -> str:
-    """Find a Gmail label or create it if it does not exist."""
 
     labels = service.users().labels().list(userId="me").execute().get("labels", [])
 

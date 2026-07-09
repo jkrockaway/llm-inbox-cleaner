@@ -1,0 +1,179 @@
+2026-07-08 16:45:02,083 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 16:45:06,449 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Finance' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:09,537 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:13,351 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:17,013 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:19,619 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:22,155 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:25,074 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:28,073 | INFO | Email ID=19f4289bab58b316 | Subject='Sippin’ pretty with King Kylie 💅' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:30,774 | INFO | Email ID=19f427d96ca5d7a4 | Subject='Curious about futures trading?' | Label='Finance' | Confidence=0.92 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:33,468 | INFO | Email ID=19f4263e5017cbda | Subject='Re: Phillip's Flowers Order to Sonia Varma' | Label='Orders & Receipts' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 16:45:33,469 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 16:56:14,525 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 16:56:14,538 | ERROR | Failed processing email ID=19f43605e55ac487
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,539 | ERROR | Failed processing email ID=19f432713f10aeb2
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,540 | ERROR | Failed processing email ID=19f42e6b8eecd436
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,540 | ERROR | Failed processing email ID=19f42c1839eb8450
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,540 | ERROR | Failed processing email ID=19f42b926cc2f6df
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,540 | ERROR | Failed processing email ID=19f429146d04312e
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,540 | ERROR | Failed processing email ID=19f428c807950c41
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,541 | ERROR | Failed processing email ID=19f4289bab58b316
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,541 | ERROR | Failed processing email ID=19f427d96ca5d7a4
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,541 | ERROR | Failed processing email ID=19f4263e5017cbda
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 28, in main
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 30, in classify_email
+    return classify_with_openai(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 41, in classify_with_openai
+    response = OpenAI.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cached_property' object has no attribute 'completions'
+2026-07-08 16:56:14,541 | INFO | Run complete | Mode=DRY RUN | Processed=0 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-08 17:02:09,802 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 17:02:13,187 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Finance' | Confidence=0.93 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:17,777 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.85 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:21,657 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='Newsletters' | Confidence=0.92 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:24,761 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:27,638 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:30,290 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:32,759 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Newsletters' | Confidence=0.92 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:35,104 | INFO | Email ID=19f4289bab58b316 | Subject='Sippin’ pretty with King Kylie 💅' | Label='Newsletters' | Confidence=0.92 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:37,868 | INFO | Email ID=19f427d96ca5d7a4 | Subject='Curious about futures trading?' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:41,007 | INFO | Email ID=19f4263e5017cbda | Subject='Re: Phillip's Flowers Order to Sonia Varma' | Label='Orders & Receipts' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 17:02:41,007 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 18:30:30,616 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 18:30:32,763 | INFO | Email ID=19f44028d5a7f7da | Subject='You may be a fit for Kraft Heinz’s Manager, Consumer Insights - OM/Meats role - Actively recruiting' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 18:30:33,927 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:30:35,248 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:30:35,248 | INFO | Run complete | Mode=DRY RUN | Processed=3 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 18:57:29,939 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 18:57:32,849 | INFO | Email ID=19f44291ff62e8a5 | Subject='Jeremy, review how to speed up your earning power' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:33,970 | INFO | Email ID=19f441f72d0cb5ce | Subject='Something New Is Hitting the Courts' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:34,802 | INFO | Email ID=19f44028d5a7f7da | Subject='You may be a fit for Kraft Heinz’s Manager, Consumer Insights - OM/Meats role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:35,872 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Orders & Receipts' | Confidence=0.80 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:37,048 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:38,339 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='School' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:39,369 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:40,259 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:41,485 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:42,562 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 18:57:42,562 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 19:06:01,821 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 19:06:04,074 | INFO | Email ID=19f44291ff62e8a5 | Subject='Jeremy, review how to speed up your earning power' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:05,218 | INFO | Email ID=19f441f72d0cb5ce | Subject='Something New Is Hitting the Courts' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:06,130 | INFO | Email ID=19f44028d5a7f7da | Subject='You may be a fit for Kraft Heinz’s Manager, Consumer Insights - OM/Meats role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:07,158 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:08,199 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:09,468 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:10,531 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:11,603 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:12,945 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:14,033 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:06:14,033 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 19:17:04,938 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 19:17:06,988 | INFO | Email ID=19f44291ff62e8a5 | Subject='Jeremy, review how to speed up your earning power' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:08,082 | INFO | Email ID=19f441f72d0cb5ce | Subject='Something New Is Hitting the Courts' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:09,162 | INFO | Email ID=19f44028d5a7f7da | Subject='You may be a fit for Kraft Heinz’s Manager, Consumer Insights - OM/Meats role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:10,423 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:11,671 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:12,770 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='School' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:13,873 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.99 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:14,882 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:16,076 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:17,198 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:17:17,198 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-08 19:19:18,095 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-08 19:19:19,408 | INFO | Email ID=19f44291ff62e8a5 | Subject='Jeremy, review how to speed up your earning power' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:20,805 | INFO | Email ID=19f441f72d0cb5ce | Subject='Something New Is Hitting the Courts' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:22,102 | INFO | Email ID=19f44028d5a7f7da | Subject='You may be a fit for Kraft Heinz’s Manager, Consumer Insights - OM/Meats role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:23,275 | INFO | Email ID=19f43605e55ac487 | Subject='Meet your new jewelry insurance policy, Jeremy' | Label='Finance' | Confidence=0.80 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:24,280 | INFO | Email ID=19f432713f10aeb2 | Subject='“Data Scientist”: Mondo - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:25,454 | INFO | Email ID=19f42e6b8eecd436 | Subject='Save the Date for Alumni Weekend 2027' | Label='School' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:26,570 | INFO | Email ID=19f42c1839eb8450 | Subject='Money Stuff: GameStop Has Enough Stock Now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:27,610 | INFO | Email ID=19f42b926cc2f6df | Subject='“Data Scientist”: AvePoint - Data Scientist posted on 7/7/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:28,926 | INFO | Email ID=19f429146d04312e | Subject='The Pairing Guide for Your Favorite Pants' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:29,990 | INFO | Email ID=19f428c807950c41 | Subject='Give the Gift of Stress-Free Travel' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-08 19:19:29,991 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0

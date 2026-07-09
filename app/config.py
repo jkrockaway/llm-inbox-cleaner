@@ -4,19 +4,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     llm_provider: str = Field(
-        default="openai",
+        default="local",
         alias="LLM_PROVIDER",
     )
 
     llm_model: str = Field(
-        default="gpt-5-mini",
+        default="llama3.1:8b",
         alias="LLM_MODEL",
     )
 
     openai_api_key: str = Field(alias="OPENAI_API_KEY")
 
     dry_run: bool = Field(
-        default=True,
+        default=False,
         alias="DRY_RUN",
     )
 
@@ -47,3 +47,20 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def apply_cli_overrides(args):
+    if args.dry:
+        settings.dry_run = True
+
+    if args.provider:
+        settings.llm_provider = args.provider
+
+    if args.model:
+        settings.llm_model = args.model
+
+    if args.limit:
+        settings.email_limit = args.limit
+
+    if args.archive:
+        settings.enable_archiving = True

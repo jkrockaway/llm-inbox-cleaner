@@ -1,7 +1,6 @@
-from pydantic import BaseModel, field_validator
-from app.constants import get_label_names
-from app.constants import NEEDS_REVIEW_LABEL
 from dataclasses import dataclass
+from pydantic import BaseModel, field_validator
+from app.constants import get_label_names, NEEDS_REVIEW_LABEL
 
 
 class Email(BaseModel):
