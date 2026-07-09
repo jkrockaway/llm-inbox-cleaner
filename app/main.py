@@ -27,10 +27,7 @@ def main() -> None:
     label_cache = LabelManager(service)
     stats = ProcessingStats()
 
-    for email in tqdm(
-        emails,
-        desc="Processing emails",
-    ):
+    for email in tqdm(emails, desc="Processing", ncols=75, unit="email"):
         try:
             classification = classify_email(email)
 

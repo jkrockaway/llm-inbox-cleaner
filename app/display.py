@@ -23,9 +23,9 @@ def print_run_statistics(
     print()
     print("=" * 75)
     if settings.dry_run:
-        print("Dry run complete!  Preliminary stats below (no changes made).")
+        print("Dry run complete!  Preliminary stats below.")
     else:
-        print("Run complete!  Summary stats below.")
+        print("Run complete!  Stats below.")
     print("=" * 75)
     print(f"Processed:     {processed}")
     print(f"Archived:      {archived}")
