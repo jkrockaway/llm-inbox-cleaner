@@ -252,3 +252,49 @@ The application is organized into small, focused modules:
 | **pytest** | Unit testing |
 | **uv** | Dependency and virtual environment management |
 | **Rich** | Formatted console output and logging |
+
+## Testing
+
+The project includes a comprehensive suite of unit tests covering the core application logic.
+
+Tests include:
+
+- Processing decision logic
+- Pydantic model validation
+- Gmail label management
+- OpenAI response parsing
+- Ollama response parsing
+- Confidence threshold edge cases
+- Error handling for malformed LLM responses
+
+External services are mocked to ensure that tests run quickly and deterministically without requiring network access or Gmail authentication.
+
+Run the test suite with:
+
+```bash
+pytest
+```
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- GitHub Actions for continuous integration
+- User-defined classification rules
+- Support for additional email providers
+- Batch email classification
+- Interactive terminal dashboard
+- Classification history and analytics
+- Web interface
+
+## Acknowledgements
+
+This project was inspired by the growing capabilities of large language models and the opportunity to apply them to everyday productivity tasks.
+
+It also builds upon Google's Gmail API and the excellent Python ecosystem, including Pydantic, Typer, pytest, and Rich.
+
+This project was originally inspired by the Gmail LLM Labeler project by Cole Murray and was substantially extended with support for multiple LLM providers, configurable CLI options, confidence-based processing, comprehensive testing, and additional software engineering improvements.
+
+## License
+
+This project is licensed under the MIT License.

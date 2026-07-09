@@ -1,2 +1,0 @@
-[console_scripts]
-llm-inbox-cleaner = app.cli:app
