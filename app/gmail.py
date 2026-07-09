@@ -6,39 +6,53 @@ from googleapiclient.discovery import build
 from app.config import settings
 from app.models import Email
 
+#
 SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 
+#
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 CREDENTIALS_FILE = BASE_DIR / "credentials.json"
 TOKEN_FILE = BASE_DIR / "token.json"
 
 
+#
 def get_gmail_service():
-    """Authenticate and return a Gmail API service client."""
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
 
+    #
     creds = None
 
+    #
     if TOKEN_FILE.exists():
         creds = Credentials.from_authorized_user_file(
             TOKEN_FILE,
             SCOPES,
         )
 
+    #
     if not creds or not creds.valid:
+        #
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
 
+        #
         else:
             flow = InstalledAppFlow.from_client_secrets_file(
                 CREDENTIALS_FILE,
                 SCOPES,
             )
 
+            #
             creds = flow.run_local_server(port=0)
 
+        #
         TOKEN_FILE.write_text(creds.to_json())
 
+    #
     service = build(
         "gmail",
         "v1",
@@ -48,11 +62,18 @@ def get_gmail_service():
     return service
 
 
+#
 def get_recent_emails() -> list[Email]:
-    """Retrieve recent emails from Gmail."""
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
 
+    #
     service = get_gmail_service()
 
+    #
     results = (
         service.users()
         .messages()
@@ -64,11 +85,13 @@ def get_recent_emails() -> list[Email]:
         .execute()
     )
 
+    #
     messages = results.get("messages", [])
-
     emails = []
 
+    #
     for message in messages:
+        #
         msg = (
             service.users()
             .messages()
@@ -80,16 +103,19 @@ def get_recent_emails() -> list[Email]:
             .execute()
         )
 
+        #
         headers = {
             header["name"]: header["value"] for header in msg["payload"]["headers"]
         }
 
+        #
         email = Email(
             id=msg["id"],
             sender=headers.get("From", ""),
             subject=headers.get("Subject", ""),
         )
 
+        #
         emails.append(email)
 
     return emails

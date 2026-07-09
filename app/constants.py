@@ -1,3 +1,4 @@
+#
 LABELS = {
     "School": "University applications and academic communications",
     "Work": "Direct communications from recruiters and employers (not generic subscriptions)",
@@ -8,9 +9,16 @@ LABELS = {
     "Newsletters": "Recurring newsletters, subscriptions, announcements, and informational content",
 }
 
+#
 NEEDS_REVIEW_LABEL = "NEEDS REVIEW"
 
 
+#
 def get_label_names() -> list[str]:
-    """Return the names of all labels used for classification."""
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
+
     return list(LABELS.keys())

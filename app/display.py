@@ -1,7 +1,15 @@
 from app.config import settings
 
 
+#
 def print_run_configuration() -> None:
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
+
+    #
     print()
     print("=" * 75)
     print("LLM Inbox Cleaner")
@@ -16,10 +24,17 @@ def print_run_configuration() -> None:
     print()
 
 
+#
 def print_run_statistics(
     processed: int, archived: int, needs_review: int, errors: int
 ) -> None:
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
 
+    #
     print()
     print("=" * 75)
     if settings.dry_run:

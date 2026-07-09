@@ -4,4 +4,4 @@ token.json
 credentials.json
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
+*.log

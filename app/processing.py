@@ -3,10 +3,17 @@ from app.constants import NEEDS_REVIEW_LABEL
 from app.models import Classification, ProcessingDecision
 
 
+#
 def determine_processing_decision(
     classification: Classification,
 ) -> ProcessingDecision:
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
 
+    #
     if classification.confidence < settings.min_confidence:
         return ProcessingDecision(
             label_name=NEEDS_REVIEW_LABEL,
@@ -14,6 +21,7 @@ def determine_processing_decision(
             action="Needs Review",
         )
 
+    #
     if settings.enable_archiving:
         return ProcessingDecision(
             label_name=classification.category,
@@ -21,6 +29,7 @@ def determine_processing_decision(
             action="Applied Label + Archived",
         )
 
+    #
     return ProcessingDecision(
         label_name=classification.category,
         should_archive=False,
@@ -28,7 +37,15 @@ def determine_processing_decision(
     )
 
 
+#
 def format_action(action: str) -> str:
+    """
+    Does XYZ.
+    Args: XYZ
+    Returns: XYZ
+    """
+
+    #
     if settings.dry_run:
         return f"Dry Run: {action}"
 
