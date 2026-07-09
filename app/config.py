@@ -65,6 +65,7 @@ def apply_cli_overrides(
     dry_run: bool = False,
     provider: str | None = None,
     model: str | None = None,
+    confidence: int | None = None,
     limit: int | None = None,
     archive: bool = False,
 ) -> None:
@@ -85,6 +86,10 @@ def apply_cli_overrides(
     #
     if model:
         settings.llm_model = model
+
+    #
+    if confidence is not None:
+        settings.min_confidence = confidence
 
     #
     if limit is not None:

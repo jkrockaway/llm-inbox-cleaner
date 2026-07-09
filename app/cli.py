@@ -17,6 +17,9 @@ def run(
         None, "--provider", help="Override LLM provider: local or openai."
     ),
     model: Optional[str] = typer.Option(None, "--model", help="Override LLM model."),
+    confidence: Optional[float] = typer.Option(
+        None, "--confidence", help="Override confidence level."
+    ),
     limit: Optional[int] = typer.Option(
         None, "--limit", help="Override email processing limit."
     ),
@@ -32,6 +35,7 @@ def run(
         dry_run=dry_run,
         provider=provider,
         model=model,
+        confidence=confidence,
         limit=limit,
         archive=archive,
     )
