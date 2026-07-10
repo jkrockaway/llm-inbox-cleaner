@@ -1,15 +1,16 @@
 import base64
 from bs4 import BeautifulSoup
-from pathlib import Path
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
+from pathlib import Path
 from typing import Any
+
 from app.config import settings
 from app.models import Email
 
-# OAuth permission required to read and modify Gmail messages.
+# OAuth permission to read and modify Gmail messages.
 SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 
 # Create paths for OAuth credentials and user token.
@@ -105,10 +106,7 @@ def extract_email_body(payload: dict[str, Any]) -> str:
 
 
 # Create list of emails from Gmail API.
-def get_recent_emails() -> list[Email]:
-
-    # Connect to Gmail API.
-    service = get_gmail_service()
+def get_recent_emails(service) -> list[Email]:
 
     # Pull messages matching Gmail query.
     results = (

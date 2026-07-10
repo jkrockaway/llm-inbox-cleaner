@@ -9,7 +9,7 @@ LABELS = {
     "Newsletters": "Recurring newsletters, subscriptions, announcements, and informational content",
 }
 
-# Label for low-confidence emails.
+# Label for low confidence classifications.
 NEEDS_REVIEW_LABEL = "NEEDS REVIEW"
 
 

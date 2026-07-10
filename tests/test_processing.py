@@ -20,7 +20,7 @@ def test_low_confidence_email_goes_to_needs_review(monkeypatch):
 
     assert decision.label_name == NEEDS_REVIEW_LABEL
     assert decision.should_archive is False
-    assert decision.action == "Needs Review"
+    assert decision.action == "Low confidence so needs review"
 
 
 #
@@ -38,7 +38,7 @@ def test_high_confidence_email_is_archived_when_archiving_enabled(monkeypatch):
 
     assert decision.label_name == "Finance"
     assert decision.should_archive is True
-    assert decision.action == "Applied Label + Archived"
+    assert decision.action == "Applied label and archived"
 
 
 #
@@ -56,30 +56,30 @@ def test_high_confidence_email_is_not_archived_when_archiving_disabled(monkeypat
 
     assert decision.label_name == "Personal"
     assert decision.should_archive is False
-    assert decision.action == "Applied Label"
+    assert decision.action == "Applied label"
 
 
 #
 def test_format_action_prefixes_dry_run_when_enabled(monkeypatch):
     monkeypatch.setattr(settings, "dry_run", True)
 
-    assert format_action("Applied Label") == "Dry Run: Applied Label"
+    assert format_action("Applied label") == "Applied label (DRY RUN)"
 
 
 #
 def test_format_action_does_not_change_action_when_dry_run_disabled(monkeypatch):
     monkeypatch.setattr(settings, "dry_run", False)
 
-    assert format_action("Applied Label") == "Applied Label"
+    assert format_action("Applied label") == "Applied label"
 
 
 #
 @pytest.mark.parametrize(
     ("confidence", "expected_label", "expected_should_archive", "expected_action"),
     [
-        (0.89, NEEDS_REVIEW_LABEL, False, "Needs Review"),
-        (0.90, "Finance", True, "Applied Label + Archived"),
-        (0.91, "Finance", True, "Applied Label + Archived"),
+        (0.89, NEEDS_REVIEW_LABEL, False, "Low confidence so needs review"),
+        (0.90, "Finance", True, "Applied label and archived"),
+        (0.91, "Finance", True, "Applied label and archived"),
     ],
 )
 def test_processing_decision_confidence_threshold_boundary(

@@ -369,3 +369,15 @@ ValueError: Unknown LLM provider: LLMProvider.OLLAMA
 2026-07-09 17:09:38,896 | INFO | Email ID=19f4851795a95923 | Subject='10 companies to watch right now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
 2026-07-09 17:09:39,922 | INFO | Email ID=19f484d30417125b | Subject='“Data Scientist”: BNP Paribas - Junior Data Scientist posted on 7/8/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
 2026-07-09 17:09:39,923 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 22:35:57,389 | INFO | Starting application in DRY RUN mode.
+2026-07-09 22:36:00,815 | INFO | Email ID=19f49d254c2b0227 | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:02,938 | INFO | Email ID=19f49c99b59bfe6e | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:04,826 | INFO | Email ID=19f497a16e828c9a | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:06,600 | INFO | Email ID=19f4929fcdd3d61a | Subject='Watches for Summer Adventures' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:07,812 | INFO | Email ID=19f491d8b7c15bd2 | Subject='Update to our privacy policy and more controls' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:09,791 | INFO | Email ID=19f48eda31161998 | Subject='You're getting closer to Premier status' | Label='Newsletters' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:11,424 | INFO | Email ID=19f48e89304f5323 | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:12,650 | INFO | Email ID=19f48bb254c02296 | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.99 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:14,745 | INFO | Email ID=19f48bb0774e9871 | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:16,431 | INFO | Email ID=19f48b60cb754e33 | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 22:36:16,431 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0

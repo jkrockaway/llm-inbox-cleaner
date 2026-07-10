@@ -2,15 +2,15 @@ from app.constants import LABELS
 from app.models import Email
 
 
-#
+# Create text to prompt LLM on classification task.
 def build_classification_prompt() -> str:
 
-    #
+    # Unpack categories into string.
     categories = "\n".join(
         [f"- {label}: {description}" for label, description in LABELS.items()]
     )
 
-    #
+    # Specify categories and output type within prompt.
     return (
         "You classify emails into exactly one category.\n\n"
         "Available categories:\n"
@@ -21,7 +21,7 @@ def build_classification_prompt() -> str:
     )
 
 
-#
+# Unpack email for LLM prompting.
 def build_email_prompt(email: Email) -> str:
 
     return f"Sender: {email.sender}\nSubject: {email.subject}\nBody: {email.body}"

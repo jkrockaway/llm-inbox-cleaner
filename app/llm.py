@@ -1,8 +1,9 @@
 import httpx
 from openai import OpenAI
-from app.prompts import build_classification_prompt, build_email_prompt
+
 from app.config import settings
-from app.models import LLMProvider, Classification, Email
+from app.models import Classification, Email, LLMProvider
+from app.prompts import build_classification_prompt, build_email_prompt
 
 
 # Helper function to select LLM.
@@ -13,11 +14,18 @@ def classify_email(email: Email) -> Classification:
         return classify_with_openai(email)
 
     # Use local LLM through Ollama.
-    if settings.llm_provider == LLMProvider.OLLAMA:
+    elif settings.llm_provider == LLMProvider.OLLAMA:
         return classify_with_local_model(email)
 
+    # Store LLM providers other than OpenAI or Ollama.
+    provider_name = (
+        settings.llm_provider.value
+        if isinstance(settings.llm_provider, LLMProvider)
+        else str(settings.llm_provider)
+    )
+
     # Raise an error if LLM provider not OpenAI or Ollama.
-    raise ValueError(f"Unknown LLM provider: {settings.llm_provider.value}")
+    raise ValueError(f"Unknown LLM provider: {provider_name}")
 
 
 # Use OpenAI LLM to classify email.

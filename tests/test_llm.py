@@ -54,7 +54,7 @@ def test_classify_email_uses_local_provider(monkeypatch, sample_email):
         reason="Personal dinner invitation",
     )
 
-    monkeypatch.setattr(settings, "llm_provider", "local")
+    monkeypatch.setattr(settings, "llm_provider", "ollama")
 
     with patch(
         "app.llm.classify_with_local_model", return_value=expected

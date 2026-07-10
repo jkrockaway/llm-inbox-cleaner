@@ -1,15 +1,16 @@
 import typer
 from typing import Optional
+
 from app.config import apply_cli_overrides
 from app.main import run_labeler
 from app.models import LLMProvider
 
 
-# Create command-line app and configure options.
+# Create command line app.
 app = typer.Typer(add_completion=False)
 
 
-# Specify command-line arguments.
+# Specify command line arguments.
 @app.command()
 def run(
     dry_run: bool = typer.Option(
@@ -58,7 +59,7 @@ def run(
     Classify Gmail messages using an LLM.
     """
 
-    # Apply command-line arguments.
+    # Apply command line arguments.
     apply_cli_overrides(
         dry_run=dry_run,
         archive=archive,
@@ -70,10 +71,10 @@ def run(
         limit=limit,
     )
 
-    # Run email labeling.
+    # Run email labeling pipeline.
     run_labeler()
 
 
-# Run command-line app when file is executed.
+# Run command line app when file is executed.
 if __name__ == "__main__":
     app()

@@ -1,5 +1,6 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 from app.models import LLMProvider
 
 
@@ -15,8 +16,8 @@ class Settings(BaseSettings):
         alias="ENABLE_ARCHIVING",
     )
 
-    llm_provider: str = Field(
-        default="local",
+    llm_provider: LLMProvider = Field(
+        default=LLMProvider.OLLAMA,
         alias="LLM_PROVIDER",
     )
 
@@ -57,7 +58,7 @@ class Settings(BaseSettings):
 settings = Settings()
 
 
-# Override environment settings with command-line arguments.
+# Override environment with command line settings.
 def apply_cli_overrides(
     dry_run: bool = False,
     archive: bool = False,
