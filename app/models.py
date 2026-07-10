@@ -1,14 +1,7 @@
 from dataclasses import dataclass
-from enum import Enum
 from pydantic import BaseModel, field_validator
 
-from app.constants import get_label_names, NEEDS_REVIEW_LABEL
-
-
-# Supported LLM providers.
-class LLMProvider(str, Enum):
-    OPENAI = "openai"
-    OLLAMA = "ollama"
+from app.config import get_label_names, settings
 
 
 # Initialize email class.
@@ -62,5 +55,5 @@ class ProcessingStats:
         if decision.should_archive:
             self.archived += 1
 
-        if decision.label_name == NEEDS_REVIEW_LABEL:
+        if decision.label_name == settings.review_label:
             self.needs_review += 1

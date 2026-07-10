@@ -1,4 +1,4 @@
-from app.constants import LABELS
+from app.config import load_labels
 from app.models import Email
 
 
@@ -7,7 +7,7 @@ def build_classification_prompt() -> str:
 
     # Unpack categories into string.
     categories = "\n".join(
-        [f"- {label}: {description}" for label, description in LABELS.items()]
+        [f"- {label}: {description}" for label, description in load_labels().items()]
     )
 
     # Specify categories and output type within prompt.

@@ -1,9 +1,8 @@
 import typer
 from typing import Optional
 
-from app.config import apply_cli_overrides
+from app.config import apply_cli_overrides, LLMProvider
 from app.main import run_labeler
-from app.models import LLMProvider
 
 
 # Create command line app.
@@ -13,46 +12,33 @@ app = typer.Typer(add_completion=False)
 # Specify command line arguments.
 @app.command()
 def run(
-    dry_run: bool = typer.Option(
-        False,
+    dry_run: Optional[bool] = typer.Option(
+        None,
         "--dry-run",
-        help="Run without modifying Gmail (off by default).",
-        show_default=True,
+        help="Run without modifying Gmail (default: off)",
     ),
-    archive: bool = typer.Option(
-        False,
+    archive: Optional[bool] = typer.Option(
+        None,
         "--archive",
-        help="Archive labeled emails (off by default).",
-        show_default=True,
+        help="Archive all labeled emails (default: off)",
     ),
-    provider: LLMProvider = typer.Option(
-        LLMProvider.OLLAMA,
+    provider: Optional[LLMProvider] = typer.Option(
+        None,
         "--provider",
-        help="Override LLM provider.",
-        show_choices=True,
+        help="Override LLM provider (default: ollama)",
     ),
     model: Optional[str] = typer.Option(
-        "llama3.1:8b", "--model", help="Override LLM model.", show_default=True
+        None, "--model", help="Override LLM model (default: llama3.1:8b)"
     ),
     confidence: Optional[float] = typer.Option(
-        0.80,
+        None,
         "--confidence",
-        help="Override LLM minimum confidence level.",
+        help="Override LLM minimum confidence level (default: 0.80)",
         min=0.0,
         max=1.0,
-        show_default=True,
-    ),
-    characters: Optional[int] = typer.Option(
-        2000,
-        "--characters",
-        help="Override email body characters processed.",
-        show_default=True,
-    ),
-    query: Optional[str] = typer.Option(
-        "in:inbox", "--query", help="Override email retrieval query.", show_default=True
     ),
     limit: Optional[int] = typer.Option(
-        10, "--limit", help="Override email retrieval limit.", show_default=True
+        None, "--limit", help="Override email retrieval limit (default: 10)"
     ),
 ):
     """
@@ -66,8 +52,6 @@ def run(
         provider=provider,
         model=model,
         confidence=confidence,
-        characters=characters,
-        query=query,
         limit=limit,
     )
 

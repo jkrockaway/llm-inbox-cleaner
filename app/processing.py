@@ -1,5 +1,4 @@
 from app.config import settings
-from app.constants import NEEDS_REVIEW_LABEL
 from app.models import Classification, ProcessingDecision
 
 
@@ -11,7 +10,7 @@ def determine_processing_decision(
     # Label low-confidence classifications as needing review.
     if classification.confidence < settings.min_confidence:
         return ProcessingDecision(
-            label_name=NEEDS_REVIEW_LABEL,
+            label_name=settings.review_label,
             should_archive=False,
             action="Low confidence so needs review",
         )

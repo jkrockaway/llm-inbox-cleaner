@@ -1,8 +1,8 @@
 import httpx
 from openai import OpenAI
 
-from app.config import settings
-from app.models import Classification, Email, LLMProvider
+from app.config import LLMProvider, settings
+from app.models import Classification, Email
 from app.prompts import build_classification_prompt, build_email_prompt
 
 

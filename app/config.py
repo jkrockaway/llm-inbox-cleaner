@@ -1,7 +1,14 @@
+import json
+from enum import Enum
+from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from app.models import LLMProvider
+
+# Supported LLM providers.
+class LLMProvider(str, Enum):
+    OPENAI = "openai"
+    OLLAMA = "ollama"
 
 
 # Load configuration settings.
@@ -15,6 +22,10 @@ class Settings(BaseSettings):
         default=False,
         alias="ENABLE_ARCHIVING",
     )
+
+    labels_file: str = Field(default="labels.json", alias="LABELS_FILE")
+
+    review_label: str = Field(default="NEEDS REVIEW", alias="REVIEW LABEL")
 
     llm_provider: LLMProvider = Field(
         default=LLMProvider.OLLAMA,
@@ -65,8 +76,6 @@ def apply_cli_overrides(
     provider: LLMProvider | None = None,
     model: str | None = None,
     confidence: float | None = None,
-    characters: int | None = None,
-    query: str | None = None,
     limit: int | None = None,
 ) -> None:
 
@@ -85,11 +94,24 @@ def apply_cli_overrides(
     if confidence is not None:
         settings.min_confidence = confidence
 
-    if characters is not None:
-        settings.max_characters = characters
-
-    if query is not None:
-        settings.gmail_query = query
-
     if limit is not None:
         settings.email_limit = limit
+
+
+# Convert JSON label-description file into dictionary.
+def load_labels() -> dict[str, str]:
+
+    # Decode JSON labels file.
+    with Path(settings.labels_file).open(encoding="utf-8") as file:
+        labels = json.load(file)
+
+    # Raise error for non-JSON labels file.
+    if not isinstance(labels, dict):
+        raise ValueError("Label configuration must be a JSON object.")
+
+    return {str(label): str(description) for label, description in labels.items()}
+
+
+# Convert label-description dictionary to label list.
+def get_label_names() -> list[str]:
+    return list(load_labels().keys())

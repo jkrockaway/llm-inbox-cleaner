@@ -417,3 +417,2156 @@ ValueError: Unknown LLM provider: LLMProvider.OLLAMA
 2026-07-09 23:52:26,272 | INFO | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
 2026-07-09 23:52:27,422 | INFO | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Applied label (DRY RUN)'
 2026-07-09 23:52:27,422 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 13:33:50,036 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:33:50,055 | ERROR | Failed processing email ID=19f4d3212804935b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,057 | ERROR | Failed processing email ID=19f4d1b82e6ca191
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,058 | ERROR | Failed processing email ID=19f4d082a8b4a2af
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,058 | ERROR | Failed processing email ID=19f4cf7db2a17224
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,059 | ERROR | Failed processing email ID=19f4ced6717fbf8e
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,060 | ERROR | Failed processing email ID=19f4ceccb263d4b9
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,060 | ERROR | Failed processing email ID=19f4cd1abca099b0
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,061 | ERROR | Failed processing email ID=19f4cc1d14dd3d8a
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,061 | ERROR | Failed processing email ID=19f4c99e142e9b59
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,061 | ERROR | Failed processing email ID=19f4c700feb303b2
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 72, in classify_with_local_model
+    "content": build_classification_prompt(),
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/prompts.py", line 10, in build_classification_prompt
+    [f"- {label}: {description}" for label, description in load_labels().items()]
+                                                           ~~~~~~~~~~~^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/config.py", line 101, in load_labels
+    labels = json.load(file)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 8 column 100 (char 561)
+2026-07-10 13:33:50,062 | INFO | Run complete | Mode=DRY RUN | Processed=0 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-10 13:36:03,298 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:36:07,669 | ERROR | Failed processing email ID=19f4d3212804935b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:09,306 | ERROR | Failed processing email ID=19f4d1b82e6ca191
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:11,089 | ERROR | Failed processing email ID=19f4d082a8b4a2af
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:13,008 | ERROR | Failed processing email ID=19f4cf7db2a17224
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:14,194 | ERROR | Failed processing email ID=19f4ced6717fbf8e
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:15,586 | ERROR | Failed processing email ID=19f4ceccb263d4b9
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:17,523 | ERROR | Failed processing email ID=19f4cd1abca099b0
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:18,960 | ERROR | Failed processing email ID=19f4cc1d14dd3d8a
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:21,098 | ERROR | Failed processing email ID=19f4c99e142e9b59
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:22,437 | ERROR | Failed processing email ID=19f4c700feb303b2
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 37, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 18, in classify_email
+    return classify_with_local_model(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 91, in classify_with_local_model
+    return Classification.model_validate_json(content)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/.venv/lib/python3.14/site-packages/pydantic/main.py", line 782, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 30, in validate_category
+    if value not in get_label_names():
+                    ^^^^^^^^^^^^^^^
+NameError: name 'get_label_names' is not defined
+2026-07-10 13:36:22,440 | INFO | Run complete | Mode=DRY RUN | Processed=0 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-10 13:41:24,327 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:41:26,786 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:26,787 | ERROR | Failed processing email ID=19f4d53ef26cb2f6
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:29,265 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:29,265 | ERROR | Failed processing email ID=19f4d3212804935b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:31,105 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:31,105 | ERROR | Failed processing email ID=19f4d1b82e6ca191
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:33,069 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:33,069 | ERROR | Failed processing email ID=19f4d082a8b4a2af
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:34,975 | INFO | Subject='40% off your next order 🎉' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:34,975 | ERROR | Failed processing email ID=19f4cf7db2a17224
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:36,248 | INFO | Subject='New music from Future' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:36,248 | ERROR | Failed processing email ID=19f4ced6717fbf8e
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:37,731 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:37,731 | ERROR | Failed processing email ID=19f4ceccb263d4b9
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:39,532 | INFO | Subject='Claim it: 20% off your next ride' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:39,532 | ERROR | Failed processing email ID=19f4cd1abca099b0
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:41,349 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:41,349 | ERROR | Failed processing email ID=19f4cc1d14dd3d8a
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:43,111 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:41:43,111 | ERROR | Failed processing email ID=19f4c99e142e9b59
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 74, in run_labeler
+    stats.record(decision)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/models.py", line 58, in record
+    if decision.label_name == NEEDS_REVIEW_LABEL:
+                              ^^^^^^^^^^^^^^^^^^
+NameError: name 'NEEDS_REVIEW_LABEL' is not defined
+2026-07-10 13:41:43,112 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-10 13:42:57,540 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:42:58,725 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:00,149 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.99 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:01,334 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:02,506 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:03,644 | INFO | Subject='40% off your next order 🎉' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:04,768 | INFO | Subject='New music from Future' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:05,744 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:06,977 | INFO | Subject='Claim it: 20% off your next ride' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:08,112 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:09,370 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:43:09,370 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 13:45:22,192 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:45:23,456 | INFO | Subject='A note from CEO, Sarah Levy' | Body='New products and service enhancements coming in the second half.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Log in 
+( https://clicks.betterment.com/f/a/ZArvnSDB9WsTU9GPqXw8wg~~/AAQRxRA~/x7f1VRxrWHmUznW2KbDWpWFrV45q0Mdel7aRwB6S-mc3bUqlX9FMI_Jt2bw1kvbgd3z3RJS4jErBJ1IRhY1NnJ3roNTCQbCdZBIVzyOb8ldFPSArIGyz2LFzqHIcB7CO )
+
+
+
+ ( https://clicks.betterment.com/f/a/6AsPtVlqVM4JMW_AI1KPLQ~~/AAQRxRA~/BGgZYAuzAYpMJ-vQnsnLtL4KFXixMqGhJGUsR7E2oyCwVQVQhKsmanwGcijFja9XvClkaNtM4HDjd3b-D8C9ixw1kxrsVZrOajYcu9fNFTNZ9u4ha7-prtVy-oAP9t2l )      
+
+
+
+
+
+
+
+
+
+Hi
+Jeremy,
+
+Thank you for trusting Betterment to help you build wealth. As
+we reach the halfway point of 2026, I’m excited to share how
+we’re evolving Betterment to give you more choice in how you
+invest, with guidance when you want it.
+
+Our first step was providing you full control. With
+self-directed investing, you can now buy individual stocks and
+ETFs, and get tax insights before you make a trade. For customers
+who want some control but still want the power of automation,
+we’re launching custom portfolios next month. This will enable
+you to build your own portfolios, and we'll continue to do what
+we do well, helping optimize them for tax-efficiency and
+long-term returns.
+
+ Direct indexing (coming later
+this year) will allow you to own the individual stocks that make
+up an index—like DJIA—rather than a fund that tracks it.
+
+ And we just launched
+securities lending, an easy way for you to generate income from
+the securities you already hold.
+You can opt in here 
+( https://clicks.betterment.com/f/a/4KtDFcSJ1ZiLY12lv_eD6g~~/AAQRxRA~/jCrYIom1rkRzBgZdlG7K-iB8tq7TAJN_8D_CmrraEVbQKrf_bp9XLNTlEY7MMpUqIwTlRzrZNr1VtKBvRQbI5XYPFCHxvrmU_tUwxxH31wh7ZgIdfnaI7YHqshQUk153gYCa53phuwO9M7EdrjXncr-0NWVw6nhX7oYL_0tUhl4~ )
+.
+
+Alongside our product improvements, we remain laser focused on
+delivering excellent service. To that end, we’ve expanded our
+cu' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:24,665 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Body='The latest Clear Admit Content delivered to your inbox every Friday!
+
+logo1 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3pDW2l02Qp1kY0WdW59y7J16whmX5W5P-M2f7dgDpWW7cV_jx3STZK5W8xxDqq3RtmBTW8nbBYm4cHJx-N2_qfHq34q0bW2wT96W5CbXQLW3ks6jv398QspV3T_2X7MS42kW7FsqhS37GYt1W8s1CVD61B_HkN6GWqmRcNdl1W3tQhLy3mGy76W5zT9lW3ZfgZ0N36CQjJCjPNJW646kSK7Ml736W6z-NMV8nY1wjW6Nw9hp91q7LbW5DtFd255CRCbW8M6-f1552Fk8W6XS85W1J1Rc2W1Tnf1H8KHGbBN7tScrBB84Qrf3ptjD204 )
+
+July Essay Event 2026 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tW3pyd0W95jsWP6lZ3lxN1kG_6G2lt88W1VVqSb8qb4tPW9l0wt28SHpF_N1x2nR05mL4HW1_pZBL1kVXYRW8ft8Xv3_gKlqN1mkHjYCMMB7W1GQ2GN8frvs4W3gx85Q3fRGSLW2BnW1r69yXR5N8jn5NKKnqqrVd0KNY4fYq7LN7Y3K3qj7KmgW8zgR4f4XxpLBW2mM1CV3RSJHWW8SNGgD8kywbQW8r9c1K959V_XN3yRx9S2yhm2M6Cg0kljgs6W8hxnpF2r33GlW1GRXLg6zWswbW9bsWvX2l_6ctVPyBYc62ds3NW6K3zw48fd2TcW8MXCvl3rcHpkN1GRwGvtbJ3cW4xsZzD5q1hS3V-C4mQ3ZwSk-VPg34-3Zv6wHW31gq8131fxyZf7FBvsC04 )
+
+Facebook (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3mgW4Gq4sM4DlldBW6p-9hG4SwYrDF4yDZL5dtpvW2pCSph2NTrLBW1zf4Tr8pP6k2W5nZlHn13fGTHW5m8StH1hhn-1W5q8gwP1JpfgZW97-3k58TbPsSW3j0whl1k0yHPW1yk7HW5f28dtW8XdyYR56pMRKW8yL3Mp2jCsYwW6nDxgH53DJTQW4h6svV3JBt6KW6ZLYK68VVwqZW2JCMpH8TtyjfW66c26c1SkFkNW30fp3M7lBrhXN6GVKF_Y477YW7hWK9C230DQMN2LBnCFD9MZyW3rSDzM5WXRtkW8x9CNB2RGqy9f3g7N_K04 )
+
+LinkedIn (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tj3pyd0W7Y8-PT6lZ3mVW8FbKcL7P3VXVW8x0RvR17b2BgW4lQwR94Kj3DFW6KvPr56PtnBJW4l4lpw2RK7FwW8hVH5S8ZppsvW3_yTpV2VwNyJW21L-Bq213jmfVKtYq-21kTfbW1k-6gJ5ZC5gMW5NvX_h1ycF7hW2wKL-L4fQDSqW2KwJ2w1B666ZW2-_d6m3YqW7yN60VF8fGZYfnW37wW591xD2zbW2pS-P_8kSdfFW5HHhRm526T5HW2qmsQl1Dj5LMW98NKR21hhMP6W24_0v03PxqNYW5lLvY952F8C2W92ybzg3TlCSVW43b4-N6dqzkqW2HSNk23PPmJ1W1vF3P-8JqZ9HddrMRW04 )
+
+logo1 (' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:25,969 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Body='MLP Mid-Season Tournament Finals - Live on FOX
+
+The Mid-Season Champions will be crowned Sunday at Belknap Park — catch every point live on FOX at 3 p.m. ET.
+​‌ ‌ ‌ ‌ ‌ ‌ ‌ 
+
+MLP presented by DoorDash
+
+ 
+
+Live on FOX · Sunday, July 12
+
+*********************
+The Mid-Season Finals
+Take Center Stage
+*********************
+
+Belknap Park · Grand Rapids, Michigan · 3 p.m. ET
+
+Watch Live → ( https://www.foxsports.com/live )
+
+Edward Jones MLP Mid-Season Tournament Finals — Sunday, July 12 on FOX at 3 p.m. ET
+
+This Sunday, July 12, the Edward Jones MLP Mid-Season Tournament Finals take center stage at Belknap Park in Grand Rapids, Michigan — exclusively live on FOX at 3 p.m. ET.
+
+Watch the sport’s top pro teams battle in a can’t-miss showdown for prize money, season standings points, and the coveted title of Mid-Season Champions. The team finalists will be determined following Saturday’s semifinal matchups, so be sure to follow along here ( https://majorleaguepickleball.co/news/edward-jones-mlp-mid-season-tournament-bracket/ ).
+
+MLP champions celebrate with the Edward Jones trophy
+
+Tune-In Details
+
+What
+
+Edward Jones MLP Mid-Season Tournament Finals
+
+When
+
+Sunday, July 12 · Live on FOX at 3 p.m. ET
+
+Where
+
+Belknap Park · Grand Rapids, Michigan
+
+Watch Live → ( https://www.foxsports.com/live )
+
+This event is a fan and player favorite — set a reminder and tune in for a little summer pickleball magic.
+
+ 
+
+Major League Pickleball · Presented by DoorDash
+
+You’re receiving this because you opted in to MLP updates.
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )  · 
+Email Preferences ( https://track.customer.io/manage_subscription_preferences/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )' | Label='Newsletters' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:27,323 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Body='Your job alert for Data Scientist in New York City Metropolitan Area          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Machine Learning Engineering Internship
+BehaviorAI
+New York City Metropolitan Area
+Apply with resume & profile
+View job: https://www.linkedin.com/comm/jobs/view/4437576244/?trackingId=6v8xNAdCtMl1csKWLEEj1A%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4Y2Y3ZmJhZTRhMywxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Associate, Machine Learning Engineer
+Cantor Fitzgerald
+New York, NY
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4428724284/?trackingId=RNfIC1fISYoAtc8UQ3mMTw%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:28,550 | INFO | Subject='40% off your next order 🎉' | Body='Let's get reacquainted  
+
+
+
+
+
+
+
+
+
+   Grubhub Logo 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZdL8Ig-eiFaRxelLFH25PL1L07V-zHHhWJ9OOXf4sslVrTk_UG7fW-PoHx4exVzvpuoeV-bFM8jz49_wRMaEFlJr20wvHOrVEeSv-3VCUBwER0kSACdyLj7wEzgApN9-Qc5XgbiS-1Q2Ohbu2Yj5WBv_Ug6X7vpEjD0U1MEchqEQRxII4gx2Lr36SmePtViGNjkuYQKt6v0RON3keiMpIr-OCwJBFn9PwF16aQq9mK1u/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t0/h001.v2hnNtGo0n0Q2vIuWQ4kyTDs4x-Er8JPcFhlHgYB8Jg )
+
+
+*********************************
+No fees on $50+ restaurant orders
+*********************************
+
+***************************
+40% off your comeback order
+***************************
+
+It's been a while since your last order. Come back and get up
+to $10 off your $15+ delivery order.*
+
+Click below to automatically apply your code at checkout.
+
+Get 40% off  (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv1nkCgJ-khgyTGqui7Xo-yM/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t1/h001.73D1B7ZgfZavQjxa1sOdwgj7X9XXWT8oDU34PJyzwJA
+) Use code by 07/23/26. Terms apply.
+
+Hot deal (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv23QufbTu9Z4iIjOMVwMRgQ/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t2/h001.xAu9l6iYDv-tsYgOMJYVc_gQB5J3btRAAQHQIBHmmiY
+)
+
+*************************************
+Everything you need, all in one place
+*************************************
+
+Local Faves Image 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.pJ-ifDyEIbMPOy1oXfEp30x0yh2SotVmpJrmLaZBxtzygppV' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:29,508 | INFO | Subject='New music from Future' | Body='The Real Me 
+
+Future. 
+
+*The Real Me.*
+
+New Album. 
+
+
+LISTEN NOW ( https://open.spotify.com/album/0pFlE0rc68RS8f3UHzioQY )
+
+
+-------------
+
+Get Spotify for:
+  * iPhone (https://itunes.apple.com/app/spotify-music/id324684580)
+  * iPad (https://itunes.apple.com/app/spotify-music/id324684580)
+  * Android (https://play.google.com/store/apps/details?id=com.spotify.music)
+  * Other (https://www.spotify.com/download/)
+
+This message was sent to jkrockaway@gmail.com.
+If you don't want to receive these emails from Spotify in the future, you can
+edit your profile
+(https://www.spotify.com/account/notifications)
+or
+unsubscribe
+(https://www.spotify.com/account/unsubscribe?t=FcJRCoAgDADQq3gBPzK34XHWVDBxghrh7SPeu%2BvoUvnlbbSvkrdtzyxiWaPlscpcdiTprSWNvErXabxzQHScwQGCQx9RKEOAzBcBIkX4QfgA&a=unsubscribe)
+
+
+  * Terms of Use https://www.spotify.com/legal/end-user-agreement/
+  * Privacy Policy https://www.spotify.com/legal/privacy-policy/
+  * Contact Us https://www.spotify.com/about-us/contact/
+
+
+Spotify USA Inc, 4 World Trade Center, 150 Greenwich Street, 62nd Floor, New York, NY 10007, USA
+' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:30,557 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Body='
+
+
+
+
+
+-----
+
+
+Hi Jeremy,
+
+We’re updating our Email Settings Page to ensure you have clear control  
+over the emails you receive from YouTube. Please take a moment within the  
+next 30 days to  
+<https://c.gle/AKMee0fu0TkIuyirzTdrpiZQ_KTT4rwL1tt97wFreiKgSQSEBAQ5UwgkpqPyfCInZavUd7aOUr97ccBhEvDOwXpeeuDYQZpo99tMvL3XYdGoDfKmRRt3Y--5zTEKHIfM_CIsfvDGQ7TLGDSWLcOnE7P-qW4co8I3qsxjqiZ-B4s867u5ZMax6iCnFnqo4fLRHw>review  
+your opt-in preferences to confirm you are receiving the updates you want.
+
+
+
+No action is required if you are satisfied with your current category  
+selections.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sincerely,
+The YouTube Team
+
+
+-----
+
+Help Center
+<https://c.gle/AKMee0fWgO0_vlQ_yRrr8kRaqTsxCa_mwX7_dlUCyPY8Bb3urWaYehacdpm7VSqBqXIKorIwAkbHXQoZqqevkpor2_JbA0nk2cBkjBqekCTJHTqWmOgL2mY8_3Z426JIjqnDdYTeMOtHHBbSkVsP6bcal15qZQ>
+Email options
+<https://c.gle/AKMee0clC4jFC4H6ma2sTzSIhodz4fzEIsRBP7rnCKLzvOWn4PbXslcPJeHYEvytwrllqYVHwvNTgBPjEtcqeCRTHwi6dVUb1HqX5fNjlBwl2OKPvHyhiZJGmYF1z6lfWV3jvdl3MRTU1izy0tucAz195cX_3bpaOxPrN9W579jb>
+
+You received this mandatory email service announcement to update you about  
+important changes to your YouTube account.
+
+
+
+
+
+(c) 2026 Google LLC d/b/a YouTube 901 Cherry Ave San Bruno, CA 94066
+
+' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:32,098 | INFO | Subject='Claim it: 20% off your next ride' | Body='Lyft Ride, save, repeat. Max $5/ride.
+    
+    ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ Claim it: 20% off a ride Less on rides, more for everything else. Your offer’s good until July 17. Max $5 off per ride. Not valid for Wait & Save. Claim 20% off More reasons to ride Link DoorDash, a travel partner, or both — and earn rewards as you ride. Delivery 5-10% off eligible rides plus other perks with DashPass 1 Travel Up to 4 miles per $1 on qualifying rides 3 Points per $1 on every ride Up to 3 points on qualifying rides 2X Points on select rides See rewards 1. Must have an active DashPass account linked to a Lyft account. Discount applies to subtotal only; does not apply to fees, taxes, and gratuity. Maximum of 4 discounted rides per month in total for 5% discounted on-demand rides and 10% scheduled airport rides. 5% discount applies only to Lyft on-demand rides in Standard, Extra Comfort, XL, Black, or Black SUV modes booked via the Lyft platform and 10% discount applies only to Lyft scheduled rides to an airport. Fees, taxes, and gratuity still apply. Discount will be' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:33,573 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Body='Money Stuff 
+ Sports gambling ETF, Edgar, AI pivot. 
+
+View in browser <https://bloom.bg/4vtWQX3> 
+ <https://bloom.bg/4gxxLXp> 
+
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+
+
+Programming note: This is a somewhat special edition of Money Stuff, because 
+sports gambling ETF. Also this week’s episode of the Money Stuff podcast is out 
+now, in which Katie and I discuss no-Elon ETFs, index rebalancing and egg 
+Libor. You canlisten to it here <https://bloom.bg/4nhTnYV>.
+
+
+Sports gambling ETF
+
+Sports gambling ETF <https://bloom.bg/4bfMtPg>:
+
+The Subversive All Season Sports ETF … is an actively managed exchange-traded 
+fund (“ETF”) that seeks to provide capital appreciation through exposure to a 
+portfolio of derivative instruments known as “event contracts” across a variety 
+of sporting events. …
+
+The Fund seeks to mitigate the risk of loss on exposure to any individual 
+event contract by holding a portfolio with exposure to approximately 40 to 80 
+different event contracts across the sports events noted above.
+
+The Fund will hold exposure to event contracts that are based on the aggregate 
+outcomes of the sporting events only (i.e., final scores of games, point 
+differentials, win-loss records, tournament advancement and team or individual 
+statistical performance compiled over an entire game or season). Such event 
+contracts will settle based on objective and verifiable settlement criteria and 
+will be based on events that are coordinated by relevant sports governing 
+bodies.
+
+The Adviser will allocate exposure based on its assessment of relative value 
+and market-implied probabilities of certain outcomes and actively manages 
+position sizing and allocation among the categories of event con' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:34,525 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Body='Your job alert for Data Scientist in Singapore          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Data Scientist
+Thales
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4438672560/?trackingId=2snXBQyg2XIZOeRsI%2BY36w%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Data Scientist
+SBS Transit Ltd
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4435954683/?trackingId=eA1zhheasAGMdp4zMmfibA%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  ' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:45:34,525 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 13:46:43,866 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:46:45,139 | INFO | Subject='A note from CEO, Sarah Levy' | Body='New products and service enhancements coming in the second half.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Log in 
+( https://clicks.betterment.com/f/a/ZArvnSDB9WsTU9GPqXw8wg~~/AAQRxRA~/x7f1VRxrWHmUznW2KbDWpWFrV45q0Mdel7aRwB6S-mc3bUqlX9FMI_Jt2bw1kvbgd3z3RJS4jErBJ1IRhY1NnJ3roNTCQbCdZBIVzyOb8ldFPSArIGyz2LFzqHIcB7CO )
+
+
+
+ ( https://clicks.betterment.com/f/a/6AsPtVlqVM4JMW_AI1KPLQ~~/AAQRxRA~/BGgZYAuzAYpMJ-vQnsnLtL4KFXixMqGhJGUsR7E2oyCwVQVQhKsmanwGcijFja9XvClkaNtM4HDjd3b-D8C9ixw1kxrsVZrOajYcu9fNFTNZ9u4ha7-prtVy-oAP9t2l )      
+
+
+
+
+
+
+
+
+
+Hi
+Jeremy,
+
+Thank you for trusting Betterment to help you build wealth. As
+we reach the halfway point of 2026, I’m excited to share how
+we’re evolving Betterment to give you more choice in how you
+invest, with guidance when you want it.
+
+Our first step was providing you full control. With
+self-directed investing, you can now buy individual stocks and
+ETFs, and get tax insights before you make a trade. For customers
+who want some control but still want the power of automation,
+we’re launching custom portfolios next month. This will enable
+you to build your own portfolios, and we'll continue to do what
+we do well, helping optimize them for tax-efficiency and
+long-term returns.
+
+ Direct indexing (coming later
+this year) will allow you to own the individual stocks that make
+up an index—like DJIA—rather than a fund that tracks it.
+
+ And we just launched
+securities lending, an easy way for you to generate income from
+the securities you already hold.
+You can opt in here 
+( https://clicks.betterment.com/f/a/4KtDFcSJ1ZiLY12lv_eD6g~~/AAQRxRA~/jCrYIom1rkRzBgZdlG7K-iB8tq7TAJN_8D_CmrraEVbQKrf_bp9XLNTlEY7MMpUqIwTlRzrZNr1VtKBvRQbI5XYPFCHxvrmU_tUwxxH31wh7ZgIdfnaI7YHqshQUk153gYCa53phuwO9M7EdrjXncr-0NWVw6nhX7oYL_0tUhl4~ )
+.
+
+Alongside our product improvements, we remain laser focused on
+delivering excellent service. To that end, we’ve expanded our
+cu' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:46,470 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Body='The latest Clear Admit Content delivered to your inbox every Friday!
+
+logo1 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3pDW2l02Qp1kY0WdW59y7J16whmX5W5P-M2f7dgDpWW7cV_jx3STZK5W8xxDqq3RtmBTW8nbBYm4cHJx-N2_qfHq34q0bW2wT96W5CbXQLW3ks6jv398QspV3T_2X7MS42kW7FsqhS37GYt1W8s1CVD61B_HkN6GWqmRcNdl1W3tQhLy3mGy76W5zT9lW3ZfgZ0N36CQjJCjPNJW646kSK7Ml736W6z-NMV8nY1wjW6Nw9hp91q7LbW5DtFd255CRCbW8M6-f1552Fk8W6XS85W1J1Rc2W1Tnf1H8KHGbBN7tScrBB84Qrf3ptjD204 )
+
+July Essay Event 2026 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tW3pyd0W95jsWP6lZ3lxN1kG_6G2lt88W1VVqSb8qb4tPW9l0wt28SHpF_N1x2nR05mL4HW1_pZBL1kVXYRW8ft8Xv3_gKlqN1mkHjYCMMB7W1GQ2GN8frvs4W3gx85Q3fRGSLW2BnW1r69yXR5N8jn5NKKnqqrVd0KNY4fYq7LN7Y3K3qj7KmgW8zgR4f4XxpLBW2mM1CV3RSJHWW8SNGgD8kywbQW8r9c1K959V_XN3yRx9S2yhm2M6Cg0kljgs6W8hxnpF2r33GlW1GRXLg6zWswbW9bsWvX2l_6ctVPyBYc62ds3NW6K3zw48fd2TcW8MXCvl3rcHpkN1GRwGvtbJ3cW4xsZzD5q1hS3V-C4mQ3ZwSk-VPg34-3Zv6wHW31gq8131fxyZf7FBvsC04 )
+
+Facebook (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3mgW4Gq4sM4DlldBW6p-9hG4SwYrDF4yDZL5dtpvW2pCSph2NTrLBW1zf4Tr8pP6k2W5nZlHn13fGTHW5m8StH1hhn-1W5q8gwP1JpfgZW97-3k58TbPsSW3j0whl1k0yHPW1yk7HW5f28dtW8XdyYR56pMRKW8yL3Mp2jCsYwW6nDxgH53DJTQW4h6svV3JBt6KW6ZLYK68VVwqZW2JCMpH8TtyjfW66c26c1SkFkNW30fp3M7lBrhXN6GVKF_Y477YW7hWK9C230DQMN2LBnCFD9MZyW3rSDzM5WXRtkW8x9CNB2RGqy9f3g7N_K04 )
+
+LinkedIn (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tj3pyd0W7Y8-PT6lZ3mVW8FbKcL7P3VXVW8x0RvR17b2BgW4lQwR94Kj3DFW6KvPr56PtnBJW4l4lpw2RK7FwW8hVH5S8ZppsvW3_yTpV2VwNyJW21L-Bq213jmfVKtYq-21kTfbW1k-6gJ5ZC5gMW5NvX_h1ycF7hW2wKL-L4fQDSqW2KwJ2w1B666ZW2-_d6m3YqW7yN60VF8fGZYfnW37wW591xD2zbW2pS-P_8kSdfFW5HHhRm526T5HW2qmsQl1Dj5LMW98NKR21hhMP6W24_0v03PxqNYW5lLvY952F8C2W92ybzg3TlCSVW43b4-N6dqzkqW2HSNk23PPmJ1W1vF3P-8JqZ9HddrMRW04 )
+
+logo1 (' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:47,638 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Body='MLP Mid-Season Tournament Finals - Live on FOX
+
+The Mid-Season Champions will be crowned Sunday at Belknap Park — catch every point live on FOX at 3 p.m. ET.
+​‌ ‌ ‌ ‌ ‌ ‌ ‌ 
+
+MLP presented by DoorDash
+
+ 
+
+Live on FOX · Sunday, July 12
+
+*********************
+The Mid-Season Finals
+Take Center Stage
+*********************
+
+Belknap Park · Grand Rapids, Michigan · 3 p.m. ET
+
+Watch Live → ( https://www.foxsports.com/live )
+
+Edward Jones MLP Mid-Season Tournament Finals — Sunday, July 12 on FOX at 3 p.m. ET
+
+This Sunday, July 12, the Edward Jones MLP Mid-Season Tournament Finals take center stage at Belknap Park in Grand Rapids, Michigan — exclusively live on FOX at 3 p.m. ET.
+
+Watch the sport’s top pro teams battle in a can’t-miss showdown for prize money, season standings points, and the coveted title of Mid-Season Champions. The team finalists will be determined following Saturday’s semifinal matchups, so be sure to follow along here ( https://majorleaguepickleball.co/news/edward-jones-mlp-mid-season-tournament-bracket/ ).
+
+MLP champions celebrate with the Edward Jones trophy
+
+Tune-In Details
+
+What
+
+Edward Jones MLP Mid-Season Tournament Finals
+
+When
+
+Sunday, July 12 · Live on FOX at 3 p.m. ET
+
+Where
+
+Belknap Park · Grand Rapids, Michigan
+
+Watch Live → ( https://www.foxsports.com/live )
+
+This event is a fan and player favorite — set a reminder and tune in for a little summer pickleball magic.
+
+ 
+
+Major League Pickleball · Presented by DoorDash
+
+You’re receiving this because you opted in to MLP updates.
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )  · 
+Email Preferences ( https://track.customer.io/manage_subscription_preferences/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )' | Label='Newsletters' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:49,439 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Body='Your job alert for Data Scientist in New York City Metropolitan Area          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Machine Learning Engineering Internship
+BehaviorAI
+New York City Metropolitan Area
+Apply with resume & profile
+View job: https://www.linkedin.com/comm/jobs/view/4437576244/?trackingId=6v8xNAdCtMl1csKWLEEj1A%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4Y2Y3ZmJhZTRhMywxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Associate, Machine Learning Engineer
+Cantor Fitzgerald
+New York, NY
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4428724284/?trackingId=RNfIC1fISYoAtc8UQ3mMTw%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:50,567 | INFO | Subject='40% off your next order 🎉' | Body='Let's get reacquainted  
+
+
+
+
+
+
+
+
+
+   Grubhub Logo 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZdL8Ig-eiFaRxelLFH25PL1L07V-zHHhWJ9OOXf4sslVrTk_UG7fW-PoHx4exVzvpuoeV-bFM8jz49_wRMaEFlJr20wvHOrVEeSv-3VCUBwER0kSACdyLj7wEzgApN9-Qc5XgbiS-1Q2Ohbu2Yj5WBv_Ug6X7vpEjD0U1MEchqEQRxII4gx2Lr36SmePtViGNjkuYQKt6v0RON3keiMpIr-OCwJBFn9PwF16aQq9mK1u/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t0/h001.v2hnNtGo0n0Q2vIuWQ4kyTDs4x-Er8JPcFhlHgYB8Jg )
+
+
+*********************************
+No fees on $50+ restaurant orders
+*********************************
+
+***************************
+40% off your comeback order
+***************************
+
+It's been a while since your last order. Come back and get up
+to $10 off your $15+ delivery order.*
+
+Click below to automatically apply your code at checkout.
+
+Get 40% off  (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv1nkCgJ-khgyTGqui7Xo-yM/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t1/h001.73D1B7ZgfZavQjxa1sOdwgj7X9XXWT8oDU34PJyzwJA
+) Use code by 07/23/26. Terms apply.
+
+Hot deal (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv23QufbTu9Z4iIjOMVwMRgQ/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t2/h001.xAu9l6iYDv-tsYgOMJYVc_gQB5J3btRAAQHQIBHmmiY
+)
+
+*************************************
+Everything you need, all in one place
+*************************************
+
+Local Faves Image 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.pJ-ifDyEIbMPOy1oXfEp30x0yh2SotVmpJrmLaZBxtzygppV' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:51,506 | INFO | Subject='New music from Future' | Body='The Real Me 
+
+Future. 
+
+*The Real Me.*
+
+New Album. 
+
+
+LISTEN NOW ( https://open.spotify.com/album/0pFlE0rc68RS8f3UHzioQY )
+
+
+-------------
+
+Get Spotify for:
+  * iPhone (https://itunes.apple.com/app/spotify-music/id324684580)
+  * iPad (https://itunes.apple.com/app/spotify-music/id324684580)
+  * Android (https://play.google.com/store/apps/details?id=com.spotify.music)
+  * Other (https://www.spotify.com/download/)
+
+This message was sent to jkrockaway@gmail.com.
+If you don't want to receive these emails from Spotify in the future, you can
+edit your profile
+(https://www.spotify.com/account/notifications)
+or
+unsubscribe
+(https://www.spotify.com/account/unsubscribe?t=FcJRCoAgDADQq3gBPzK34XHWVDBxghrh7SPeu%2BvoUvnlbbSvkrdtzyxiWaPlscpcdiTprSWNvErXabxzQHScwQGCQx9RKEOAzBcBIkX4QfgA&a=unsubscribe)
+
+
+  * Terms of Use https://www.spotify.com/legal/end-user-agreement/
+  * Privacy Policy https://www.spotify.com/legal/privacy-policy/
+  * Contact Us https://www.spotify.com/about-us/contact/
+
+
+Spotify USA Inc, 4 World Trade Center, 150 Greenwich Street, 62nd Floor, New York, NY 10007, USA
+' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:52,641 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Body='
+
+
+
+
+
+-----
+
+
+Hi Jeremy,
+
+We’re updating our Email Settings Page to ensure you have clear control  
+over the emails you receive from YouTube. Please take a moment within the  
+next 30 days to  
+<https://c.gle/AKMee0fu0TkIuyirzTdrpiZQ_KTT4rwL1tt97wFreiKgSQSEBAQ5UwgkpqPyfCInZavUd7aOUr97ccBhEvDOwXpeeuDYQZpo99tMvL3XYdGoDfKmRRt3Y--5zTEKHIfM_CIsfvDGQ7TLGDSWLcOnE7P-qW4co8I3qsxjqiZ-B4s867u5ZMax6iCnFnqo4fLRHw>review  
+your opt-in preferences to confirm you are receiving the updates you want.
+
+
+
+No action is required if you are satisfied with your current category  
+selections.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sincerely,
+The YouTube Team
+
+
+-----
+
+Help Center
+<https://c.gle/AKMee0fWgO0_vlQ_yRrr8kRaqTsxCa_mwX7_dlUCyPY8Bb3urWaYehacdpm7VSqBqXIKorIwAkbHXQoZqqevkpor2_JbA0nk2cBkjBqekCTJHTqWmOgL2mY8_3Z426JIjqnDdYTeMOtHHBbSkVsP6bcal15qZQ>
+Email options
+<https://c.gle/AKMee0clC4jFC4H6ma2sTzSIhodz4fzEIsRBP7rnCKLzvOWn4PbXslcPJeHYEvytwrllqYVHwvNTgBPjEtcqeCRTHwi6dVUb1HqX5fNjlBwl2OKPvHyhiZJGmYF1z6lfWV3jvdl3MRTU1izy0tucAz195cX_3bpaOxPrN9W579jb>
+
+You received this mandatory email service announcement to update you about  
+important changes to your YouTube account.
+
+
+
+
+
+(c) 2026 Google LLC d/b/a YouTube 901 Cherry Ave San Bruno, CA 94066
+
+' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:54,099 | INFO | Subject='Claim it: 20% off your next ride' | Body='Lyft Ride, save, repeat. Max $5/ride.
+    
+    ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ Claim it: 20% off a ride Less on rides, more for everything else. Your offer’s good until July 17. Max $5 off per ride. Not valid for Wait & Save. Claim 20% off More reasons to ride Link DoorDash, a travel partner, or both — and earn rewards as you ride. Delivery 5-10% off eligible rides plus other perks with DashPass 1 Travel Up to 4 miles per $1 on qualifying rides 3 Points per $1 on every ride Up to 3 points on qualifying rides 2X Points on select rides See rewards 1. Must have an active DashPass account linked to a Lyft account. Discount applies to subtotal only; does not apply to fees, taxes, and gratuity. Maximum of 4 discounted rides per month in total for 5% discounted on-demand rides and 10% scheduled airport rides. 5% discount applies only to Lyft on-demand rides in Standard, Extra Comfort, XL, Black, or Black SUV modes booked via the Lyft platform and 10% discount applies only to Lyft scheduled rides to an airport. Fees, taxes, and gratuity still apply. Discount will be' | Label='Orders & Receipts' | Confidence=0.80 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:55,297 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Body='Money Stuff 
+ Sports gambling ETF, Edgar, AI pivot. 
+
+View in browser <https://bloom.bg/4vtWQX3> 
+ <https://bloom.bg/4gxxLXp> 
+
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+
+
+Programming note: This is a somewhat special edition of Money Stuff, because 
+sports gambling ETF. Also this week’s episode of the Money Stuff podcast is out 
+now, in which Katie and I discuss no-Elon ETFs, index rebalancing and egg 
+Libor. You canlisten to it here <https://bloom.bg/4nhTnYV>.
+
+
+Sports gambling ETF
+
+Sports gambling ETF <https://bloom.bg/4bfMtPg>:
+
+The Subversive All Season Sports ETF … is an actively managed exchange-traded 
+fund (“ETF”) that seeks to provide capital appreciation through exposure to a 
+portfolio of derivative instruments known as “event contracts” across a variety 
+of sporting events. …
+
+The Fund seeks to mitigate the risk of loss on exposure to any individual 
+event contract by holding a portfolio with exposure to approximately 40 to 80 
+different event contracts across the sports events noted above.
+
+The Fund will hold exposure to event contracts that are based on the aggregate 
+outcomes of the sporting events only (i.e., final scores of games, point 
+differentials, win-loss records, tournament advancement and team or individual 
+statistical performance compiled over an entire game or season). Such event 
+contracts will settle based on objective and verifiable settlement criteria and 
+will be based on events that are coordinated by relevant sports governing 
+bodies.
+
+The Adviser will allocate exposure based on its assessment of relative value 
+and market-implied probabilities of certain outcomes and actively manages 
+position sizing and allocation among the categories of event con' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:56,355 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Body='Your job alert for Data Scientist in Singapore          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Data Scientist
+Thales
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4438672560/?trackingId=2snXBQyg2XIZOeRsI%2BY36w%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Data Scientist
+SBS Transit Ltd
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4435954683/?trackingId=eA1zhheasAGMdp4zMmfibA%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  ' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:46:56,355 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 13:49:05,187 | INFO | Starting application in DRY RUN mode.
+2026-07-10 13:49:06,526 | INFO | Subject='A note from CEO, Sarah Levy' | Body='New products and service enhancements coming in the second half.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Log in 
+( https://clicks.betterment.com/f/a/ZArvnSDB9WsTU9GPqXw8wg~~/AAQRxRA~/x7f1VRxrWHmUznW2KbDWpWFrV45q0Mdel7aRwB6S-mc3bUqlX9FMI_Jt2bw1kvbgd3z3RJS4jErBJ1IRhY1NnJ3roNTCQbCdZBIVzyOb8ldFPSArIGyz2LFzqHIcB7CO )
+
+
+
+ ( https://clicks.betterment.com/f/a/6AsPtVlqVM4JMW_AI1KPLQ~~/AAQRxRA~/BGgZYAuzAYpMJ-vQnsnLtL4KFXixMqGhJGUsR7E2oyCwVQVQhKsmanwGcijFja9XvClkaNtM4HDjd3b-D8C9ixw1kxrsVZrOajYcu9fNFTNZ9u4ha7-prtVy-oAP9t2l )      
+
+
+
+
+
+
+
+
+
+Hi
+Jeremy,
+
+Thank you for trusting Betterment to help you build wealth. As
+we reach the halfway point of 2026, I’m excited to share how
+we’re evolving Betterment to give you more choice in how you
+invest, with guidance when you want it.
+
+Our first step was providing you full control. With
+self-directed investing, you can now buy individual stocks and
+ETFs, and get tax insights before you make a trade. For customers
+who want some control but still want the power of automation,
+we’re launching custom portfolios next month. This will enable
+you to build your own portfolios, and we'll continue to do what
+we do well, helping optimize them for tax-efficiency and
+long-term returns.
+
+ Direct indexing (coming later
+this year) will allow you to own the individual stocks that make
+up an index—like DJIA—rather than a fund that tracks it.
+
+ And we just launched
+securities lending, an easy way for you to generate income from
+the securities you already hold.
+You can opt in here 
+( https://clicks.betterment.com/f/a/4KtDFcSJ1ZiLY12lv_eD6g~~/AAQRxRA~/jCrYIom1rkRzBgZdlG7K-iB8tq7TAJN_8D_CmrraEVbQKrf_bp9XLNTlEY7MMpUqIwTlRzrZNr1VtKBvRQbI5XYPFCHxvrmU_tUwxxH31wh7ZgIdfnaI7YHqshQUk153gYCa53phuwO9M7EdrjXncr-0NWVw6nhX7oYL_0tUhl4~ )
+.
+
+Alongside our product improvements, we remain laser focused on
+delivering excellent service. To that end, we’ve expanded our
+cu' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:07,727 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Body='The latest Clear Admit Content delivered to your inbox every Friday!
+
+logo1 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3pDW2l02Qp1kY0WdW59y7J16whmX5W5P-M2f7dgDpWW7cV_jx3STZK5W8xxDqq3RtmBTW8nbBYm4cHJx-N2_qfHq34q0bW2wT96W5CbXQLW3ks6jv398QspV3T_2X7MS42kW7FsqhS37GYt1W8s1CVD61B_HkN6GWqmRcNdl1W3tQhLy3mGy76W5zT9lW3ZfgZ0N36CQjJCjPNJW646kSK7Ml736W6z-NMV8nY1wjW6Nw9hp91q7LbW5DtFd255CRCbW8M6-f1552Fk8W6XS85W1J1Rc2W1Tnf1H8KHGbBN7tScrBB84Qrf3ptjD204 )
+
+July Essay Event 2026 (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tW3pyd0W95jsWP6lZ3lxN1kG_6G2lt88W1VVqSb8qb4tPW9l0wt28SHpF_N1x2nR05mL4HW1_pZBL1kVXYRW8ft8Xv3_gKlqN1mkHjYCMMB7W1GQ2GN8frvs4W3gx85Q3fRGSLW2BnW1r69yXR5N8jn5NKKnqqrVd0KNY4fYq7LN7Y3K3qj7KmgW8zgR4f4XxpLBW2mM1CV3RSJHWW8SNGgD8kywbQW8r9c1K959V_XN3yRx9S2yhm2M6Cg0kljgs6W8hxnpF2r33GlW1GRXLg6zWswbW9bsWvX2l_6ctVPyBYc62ds3NW6K3zw48fd2TcW8MXCvl3rcHpkN1GRwGvtbJ3cW4xsZzD5q1hS3V-C4mQ3ZwSk-VPg34-3Zv6wHW31gq8131fxyZf7FBvsC04 )
+
+Facebook (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0t03pyd0W7lCdLW6lZ3mgW4Gq4sM4DlldBW6p-9hG4SwYrDF4yDZL5dtpvW2pCSph2NTrLBW1zf4Tr8pP6k2W5nZlHn13fGTHW5m8StH1hhn-1W5q8gwP1JpfgZW97-3k58TbPsSW3j0whl1k0yHPW1yk7HW5f28dtW8XdyYR56pMRKW8yL3Mp2jCsYwW6nDxgH53DJTQW4h6svV3JBt6KW6ZLYK68VVwqZW2JCMpH8TtyjfW66c26c1SkFkNW30fp3M7lBrhXN6GVKF_Y477YW7hWK9C230DQMN2LBnCFD9MZyW3rSDzM5WXRtkW8x9CNB2RGqy9f3g7N_K04 )
+
+LinkedIn (https://d5Fglp04.na1.hubspotlinks.com/Ctc/ZY+113/d5Fglp04/VX8bmx6qBXHcW38MwZ57yd4vwW50jS-p5Rj__7N1FQ0tj3pyd0W7Y8-PT6lZ3mVW8FbKcL7P3VXVW8x0RvR17b2BgW4lQwR94Kj3DFW6KvPr56PtnBJW4l4lpw2RK7FwW8hVH5S8ZppsvW3_yTpV2VwNyJW21L-Bq213jmfVKtYq-21kTfbW1k-6gJ5ZC5gMW5NvX_h1ycF7hW2wKL-L4fQDSqW2KwJ2w1B666ZW2-_d6m3YqW7yN60VF8fGZYfnW37wW591xD2zbW2pS-P_8kSdfFW5HHhRm526T5HW2qmsQl1Dj5LMW98NKR21hhMP6W24_0v03PxqNYW5lLvY952F8C2W92ybzg3TlCSVW43b4-N6dqzkqW2HSNk23PPmJ1W1vF3P-8JqZ9HddrMRW04 )
+
+logo1 (' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:09,033 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Body='MLP Mid-Season Tournament Finals - Live on FOX
+
+The Mid-Season Champions will be crowned Sunday at Belknap Park — catch every point live on FOX at 3 p.m. ET.
+​‌ ‌ ‌ ‌ ‌ ‌ ‌ 
+
+MLP presented by DoorDash
+
+ 
+
+Live on FOX · Sunday, July 12
+
+*********************
+The Mid-Season Finals
+Take Center Stage
+*********************
+
+Belknap Park · Grand Rapids, Michigan · 3 p.m. ET
+
+Watch Live → ( https://www.foxsports.com/live )
+
+Edward Jones MLP Mid-Season Tournament Finals — Sunday, July 12 on FOX at 3 p.m. ET
+
+This Sunday, July 12, the Edward Jones MLP Mid-Season Tournament Finals take center stage at Belknap Park in Grand Rapids, Michigan — exclusively live on FOX at 3 p.m. ET.
+
+Watch the sport’s top pro teams battle in a can’t-miss showdown for prize money, season standings points, and the coveted title of Mid-Season Champions. The team finalists will be determined following Saturday’s semifinal matchups, so be sure to follow along here ( https://majorleaguepickleball.co/news/edward-jones-mlp-mid-season-tournament-bracket/ ).
+
+MLP champions celebrate with the Edward Jones trophy
+
+Tune-In Details
+
+What
+
+Edward Jones MLP Mid-Season Tournament Finals
+
+When
+
+Sunday, July 12 · Live on FOX at 3 p.m. ET
+
+Where
+
+Belknap Park · Grand Rapids, Michigan
+
+Watch Live → ( https://www.foxsports.com/live )
+
+This event is a fan and player favorite — set a reminder and tune in for a little summer pickleball magic.
+
+ 
+
+Major League Pickleball · Presented by DoorDash
+
+You’re receiving this because you opted in to MLP updates.
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )  · 
+Email Preferences ( https://track.customer.io/manage_subscription_preferences/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )
+
+Unsubscribe ( https://track.customer.io/unsubscribe/dgTk0wkDAM-UPc6UPQGfTRQbg2dBQ0FNKNd7HDo= )' | Label='Newsletters' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:10,192 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Body='Your job alert for Data Scientist in New York City Metropolitan Area          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Machine Learning Engineering Internship
+BehaviorAI
+New York City Metropolitan Area
+Apply with resume & profile
+View job: https://www.linkedin.com/comm/jobs/view/4437576244/?trackingId=6v8xNAdCtMl1csKWLEEj1A%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4437576244_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4Y2Y3ZmJhZTRhMywxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Associate, Machine Learning Engineer
+Cantor Fitzgerald
+New York, NY
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4428724284/?trackingId=RNfIC1fISYoAtc8UQ3mMTw%3D%3D&refId=YrXTierPlDfjsJozydeQqw%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrFyODGGgT0%2Bd0FTChZ0WZw%3D%3D&midToken=AQE3h_L04isi_g&midSig=19drsWSPCcDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4428724284_ssid_15975115748_fmid_b8a29n~mrf73c5m~ce-null-b8a29n~mrf73c5m~ce-null-null&eid=b8a29n-mrf73c5m-ce&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUwYjQ4Y2M2ZDA0NDkxYTk4ZDYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZmEyNzVkMWIxZDA3MzhiYzJkZDQ2ZjQ4NmRmNjliMDdjNzM5YTU4' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:11,373 | INFO | Subject='40% off your next order 🎉' | Body='Let's get reacquainted  
+
+
+
+
+
+
+
+
+
+   Grubhub Logo 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZdL8Ig-eiFaRxelLFH25PL1L07V-zHHhWJ9OOXf4sslVrTk_UG7fW-PoHx4exVzvpuoeV-bFM8jz49_wRMaEFlJr20wvHOrVEeSv-3VCUBwER0kSACdyLj7wEzgApN9-Qc5XgbiS-1Q2Ohbu2Yj5WBv_Ug6X7vpEjD0U1MEchqEQRxII4gx2Lr36SmePtViGNjkuYQKt6v0RON3keiMpIr-OCwJBFn9PwF16aQq9mK1u/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t0/h001.v2hnNtGo0n0Q2vIuWQ4kyTDs4x-Er8JPcFhlHgYB8Jg )
+
+
+*********************************
+No fees on $50+ restaurant orders
+*********************************
+
+***************************
+40% off your comeback order
+***************************
+
+It's been a while since your last order. Come back and get up
+to $10 off your $15+ delivery order.*
+
+Click below to automatically apply your code at checkout.
+
+Get 40% off  (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv1nkCgJ-khgyTGqui7Xo-yM/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t1/h001.73D1B7ZgfZavQjxa1sOdwgj7X9XXWT8oDU34PJyzwJA
+) Use code by 07/23/26. Terms apply.
+
+Hot deal (
+http://ablinksuni.a.grubhub.com/ss/c/u001.f68uMR9NINTxwl_0L6bHZUxlV_A4jBXL9pdsL0uSbcc_jpvII7MiY7S6ZXBsoTEZGFDdEBsSUdZrEAFHzELWLlebC4m9Db2lzczlsHizxaNkX0GsQ2W1BfxGZ5gyY3eoasw9g1hJYHAFxpnEuivfug_6eanTe4HhgW7uolGi3uukQsEspQSWu8GHWtS3vp7yjyG0JKL6YrX4Dv6QVxSJQir2_ya1eMqp6hqoOGxBl-XFNFMqh2b8sFkXeqT44jEpDbM6LfU5925lo4-WNByJ28i8Jp1-7FGqJ19mM25ZRv23QufbTu9Z4iIjOMVwMRgQ/4s7/iM7Y7-oGT_6dM_ZzhzOjVg/t2/h001.xAu9l6iYDv-tsYgOMJYVc_gQB5J3btRAAQHQIBHmmiY
+)
+
+*************************************
+Everything you need, all in one place
+*************************************
+
+Local Faves Image 
+( http://ablinksuni.a.grubhub.com/ss/c/u001.pJ-ifDyEIbMPOy1oXfEp30x0yh2SotVmpJrmLaZBxtzygppV' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:12,477 | INFO | Subject='New music from Future' | Body='The Real Me 
+
+Future. 
+
+*The Real Me.*
+
+New Album. 
+
+
+LISTEN NOW ( https://open.spotify.com/album/0pFlE0rc68RS8f3UHzioQY )
+
+
+-------------
+
+Get Spotify for:
+  * iPhone (https://itunes.apple.com/app/spotify-music/id324684580)
+  * iPad (https://itunes.apple.com/app/spotify-music/id324684580)
+  * Android (https://play.google.com/store/apps/details?id=com.spotify.music)
+  * Other (https://www.spotify.com/download/)
+
+This message was sent to jkrockaway@gmail.com.
+If you don't want to receive these emails from Spotify in the future, you can
+edit your profile
+(https://www.spotify.com/account/notifications)
+or
+unsubscribe
+(https://www.spotify.com/account/unsubscribe?t=FcJRCoAgDADQq3gBPzK34XHWVDBxghrh7SPeu%2BvoUvnlbbSvkrdtzyxiWaPlscpcdiTprSWNvErXabxzQHScwQGCQx9RKEOAzBcBIkX4QfgA&a=unsubscribe)
+
+
+  * Terms of Use https://www.spotify.com/legal/end-user-agreement/
+  * Privacy Policy https://www.spotify.com/legal/privacy-policy/
+  * Contact Us https://www.spotify.com/about-us/contact/
+
+
+Spotify USA Inc, 4 World Trade Center, 150 Greenwich Street, 62nd Floor, New York, NY 10007, USA
+' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:13,472 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Body='
+
+
+
+
+
+-----
+
+
+Hi Jeremy,
+
+We’re updating our Email Settings Page to ensure you have clear control  
+over the emails you receive from YouTube. Please take a moment within the  
+next 30 days to  
+<https://c.gle/AKMee0fu0TkIuyirzTdrpiZQ_KTT4rwL1tt97wFreiKgSQSEBAQ5UwgkpqPyfCInZavUd7aOUr97ccBhEvDOwXpeeuDYQZpo99tMvL3XYdGoDfKmRRt3Y--5zTEKHIfM_CIsfvDGQ7TLGDSWLcOnE7P-qW4co8I3qsxjqiZ-B4s867u5ZMax6iCnFnqo4fLRHw>review  
+your opt-in preferences to confirm you are receiving the updates you want.
+
+
+
+No action is required if you are satisfied with your current category  
+selections.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sincerely,
+The YouTube Team
+
+
+-----
+
+Help Center
+<https://c.gle/AKMee0fWgO0_vlQ_yRrr8kRaqTsxCa_mwX7_dlUCyPY8Bb3urWaYehacdpm7VSqBqXIKorIwAkbHXQoZqqevkpor2_JbA0nk2cBkjBqekCTJHTqWmOgL2mY8_3Z426JIjqnDdYTeMOtHHBbSkVsP6bcal15qZQ>
+Email options
+<https://c.gle/AKMee0clC4jFC4H6ma2sTzSIhodz4fzEIsRBP7rnCKLzvOWn4PbXslcPJeHYEvytwrllqYVHwvNTgBPjEtcqeCRTHwi6dVUb1HqX5fNjlBwl2OKPvHyhiZJGmYF1z6lfWV3jvdl3MRTU1izy0tucAz195cX_3bpaOxPrN9W579jb>
+
+You received this mandatory email service announcement to update you about  
+important changes to your YouTube account.
+
+
+
+
+
+(c) 2026 Google LLC d/b/a YouTube 901 Cherry Ave San Bruno, CA 94066
+
+' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:14,772 | INFO | Subject='Claim it: 20% off your next ride' | Body='Lyft Ride, save, repeat. Max $5/ride.
+    
+    ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌   ͏ ‌ Claim it: 20% off a ride Less on rides, more for everything else. Your offer’s good until July 17. Max $5 off per ride. Not valid for Wait & Save. Claim 20% off More reasons to ride Link DoorDash, a travel partner, or both — and earn rewards as you ride. Delivery 5-10% off eligible rides plus other perks with DashPass 1 Travel Up to 4 miles per $1 on qualifying rides 3 Points per $1 on every ride Up to 3 points on qualifying rides 2X Points on select rides See rewards 1. Must have an active DashPass account linked to a Lyft account. Discount applies to subtotal only; does not apply to fees, taxes, and gratuity. Maximum of 4 discounted rides per month in total for 5% discounted on-demand rides and 10% scheduled airport rides. 5% discount applies only to Lyft on-demand rides in Standard, Extra Comfort, XL, Black, or Black SUV modes booked via the Lyft platform and 10% discount applies only to Lyft scheduled rides to an airport. Fees, taxes, and gratuity still apply. Discount will be' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:16,332 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Body='Money Stuff 
+ Sports gambling ETF, Edgar, AI pivot. 
+
+View in browser <https://bloom.bg/4vtWQX3> 
+ <https://bloom.bg/4gxxLXp> 
+
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+ 
+<https://sli.bloomberg.com/click?s=1149004&li=18925154&m=c2743a8b3666ba3c3b6dc31110668c99&p=07102026155957&lctg=9f2bc11f-6670-4420-8ec7-2584f9bc1729&stpe=default>
+
+
+Programming note: This is a somewhat special edition of Money Stuff, because 
+sports gambling ETF. Also this week’s episode of the Money Stuff podcast is out 
+now, in which Katie and I discuss no-Elon ETFs, index rebalancing and egg 
+Libor. You canlisten to it here <https://bloom.bg/4nhTnYV>.
+
+
+Sports gambling ETF
+
+Sports gambling ETF <https://bloom.bg/4bfMtPg>:
+
+The Subversive All Season Sports ETF … is an actively managed exchange-traded 
+fund (“ETF”) that seeks to provide capital appreciation through exposure to a 
+portfolio of derivative instruments known as “event contracts” across a variety 
+of sporting events. …
+
+The Fund seeks to mitigate the risk of loss on exposure to any individual 
+event contract by holding a portfolio with exposure to approximately 40 to 80 
+different event contracts across the sports events noted above.
+
+The Fund will hold exposure to event contracts that are based on the aggregate 
+outcomes of the sporting events only (i.e., final scores of games, point 
+differentials, win-loss records, tournament advancement and team or individual 
+statistical performance compiled over an entire game or season). Such event 
+contracts will settle based on objective and verifiable settlement criteria and 
+will be based on events that are coordinated by relevant sports governing 
+bodies.
+
+The Adviser will allocate exposure based on its assessment of relative value 
+and market-implied probabilities of certain outcomes and actively manages 
+position sizing and allocation among the categories of event con' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:17,388 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Body='Your job alert for Data Scientist in Singapore          
+30+ new jobs match your preferences.
+
+Results from the new AI-powered job search
+
+            
+Data Scientist
+Thales
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4438672560/?trackingId=2snXBQyg2XIZOeRsI%2BY36w%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_0_jobid_4438672560_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  
+            
+Data Scientist
+SBS Transit Ltd
+Singapore
+
+This company is actively hiring
+View job: https://www.linkedin.com/comm/jobs/view/4435954683/?trackingId=eA1zhheasAGMdp4zMmfibA%3D%3D&refId=f38f2agl2E7dpHC0klYIWA%3D%3D&lipi=urn%3Ali%3Apage%3Aemail_email_job_alert_digest_01%3BrN5k%2B43dRCSm6ZJ7co7%2FzA%3D%3D&midToken=AQE3h_L04isi_g&midSig=2jxhHYwokkDIk1&trk=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y&trkEmail=eml-email_job_alert_digest_01-primary_job_list-0-jobcard_body_text_1_jobid_4435954683_ssid_15975115740_fmid_b8a29n~mrf2t0fg~4y-null-b8a29n~mrf2t0fg~4y-null-null&eid=b8a29n-mrf2t0fg-4y&otpToken=MTQwMjE3ZTAxMTJhY2FjMmI3MjQwNGVkNGUxZGUxYmQ4OWNiZDc0NjlkYTk4YjYxNzZjNzA0Njg0NjViNWZmYmZmZDFkZjk0NTNjOWU2ZWI0NGZmY2VhYzE1MjU3ZDNiOTBkN2NlYjJkNTczZWZmYjk1NTk3MiwxLDE%3D
+
+---------------------------------------------------------
+  ' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 13:49:17,389 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 14:02:30,783 | INFO | Starting application in DRY RUN mode.
+2026-07-10 14:02:34,576 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:37,546 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:39,138 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:41,334 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:43,813 | INFO | Subject='40% off your next order 🎉' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:45,229 | INFO | Subject='New music from Future' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:46,549 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:49,002 | INFO | Subject='Claim it: 20% off your next ride' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:50,757 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:52,756 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:02:52,757 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 14:04:06,896 | INFO | Starting application in DRY RUN mode.
+2026-07-10 14:04:08,170 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:09,706 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:11,056 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:12,164 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:13,393 | INFO | Subject='40% off your next order 🎉' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:14,483 | INFO | Subject='New music from Future' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:15,496 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:16,583 | INFO | Subject='Claim it: 20% off your next ride' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:17,659 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:18,934 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:04:18,934 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 14:17:24,227 | INFO | Starting application in DRY RUN mode.
+2026-07-10 14:17:27,322 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:29,254 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:32,031 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:33,788 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:35,630 | INFO | Subject='“Data Scientist”: BehaviorAI - Machine Learning Engineering Internship posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:37,551 | INFO | Subject='40% off your next order 🎉' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:38,906 | INFO | Subject='New music from Future' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:40,750 | INFO | Subject='We’re Updating the YouTube Email Settings Page' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:42,694 | INFO | Subject='Claim it: 20% off your next ride' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:44,438 | INFO | Subject='Money Stuff: Sports Gambling ETF' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:45,815 | INFO | Subject='“Data Scientist”: Thales - Data Scientist posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:48,123 | INFO | Subject='Washington, DC — We're Open.' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:49,455 | INFO | Subject='Now is a good time to check your credit score' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:50,665 | INFO | Subject='⏰TOMORROW: Connect with top MBA programs in-person at The MBA Tour! Register now before it's too late' | Label='School' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:52,423 | INFO | Subject='Your Daily Digest for Fri, 7/10 is ready to view' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:54,370 | INFO | Subject='JEREMY, check out your BofA Rewards benefits' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:56,007 | INFO | Subject='Your KrisFlyer Account Statement' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:57,851 | INFO | Subject='Goldman Puts on the Chains' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:17:59,590 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:01,436 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:03,279 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:05,123 | INFO | Subject='Watches for Summer Adventures' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:06,656 | INFO | Subject='Update to our privacy policy and more controls' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:07,856 | INFO | Subject='You're getting closer to Premier status' | Label='Personal' | Confidence=0.85 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:09,012 | INFO | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 14:18:09,013 | INFO | Run complete | Mode=DRY RUN | Processed=25 | Archived=0 | Needs Review=0 | Errors=0
