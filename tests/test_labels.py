@@ -2,7 +2,6 @@ from unittest.mock import Mock, patch
 from app.labels import LabelManager, apply_label, archive_email, get_or_create_label
 
 
-#
 def test_get_or_create_label_returns_existing_label_id():
     service = Mock()
     labels_resource = service.users.return_value.labels.return_value
@@ -18,7 +17,6 @@ def test_get_or_create_label_returns_existing_label_id():
     labels_resource.create.assert_not_called()
 
 
-#
 def test_get_or_create_label_creates_label_when_missing():
     service = Mock()
     labels_resource = service.users.return_value.labels.return_value
@@ -34,7 +32,6 @@ def test_get_or_create_label_creates_label_when_missing():
     )
 
 
-#
 def test_label_manager_caches_label_ids():
     service = Mock()
 
@@ -51,7 +48,6 @@ def test_label_manager_caches_label_ids():
     mock_get.assert_called_once_with(service, "Finance")
 
 
-#
 def test_apply_label_modifies_message_with_label_id():
     service = Mock()
     messages_resource = service.users.return_value.messages.return_value
@@ -66,7 +62,6 @@ def test_apply_label_modifies_message_with_label_id():
     messages_resource.modify.return_value.execute.assert_called_once()
 
 
-#
 def test_archive_email_removes_inbox_label():
     service = Mock()
     messages_resource = service.users.return_value.messages.return_value

@@ -7,7 +7,6 @@ from app.llm import classify_email, classify_with_local_model, classify_with_ope
 from app.models import Classification, Email
 
 
-#
 @pytest.fixture
 def sample_email():
     return Email(
@@ -18,7 +17,6 @@ def sample_email():
     )
 
 
-#
 def make_openai_response(content: str):
     return SimpleNamespace(
         choices=[
@@ -29,7 +27,6 @@ def make_openai_response(content: str):
     )
 
 
-#
 def test_classify_email_uses_openai_provider(monkeypatch, sample_email):
     expected = Classification(
         category="Personal",
@@ -46,7 +43,6 @@ def test_classify_email_uses_openai_provider(monkeypatch, sample_email):
     mock_openai.assert_called_once_with(sample_email)
 
 
-#
 def test_classify_email_uses_local_provider(monkeypatch, sample_email):
     expected = Classification(
         category="Personal",
@@ -65,7 +61,6 @@ def test_classify_email_uses_local_provider(monkeypatch, sample_email):
     mock_local.assert_called_once_with(sample_email)
 
 
-#
 def test_classify_email_rejects_unknown_provider(monkeypatch, sample_email):
     monkeypatch.setattr(settings, "llm_provider", "anthropic")
 
@@ -73,7 +68,6 @@ def test_classify_email_rejects_unknown_provider(monkeypatch, sample_email):
         classify_email(sample_email)
 
 
-#
 def test_classify_with_openai_parses_valid_response(monkeypatch, sample_email):
     monkeypatch.setattr(settings, "openai_api_key", "test-api-key")
     monkeypatch.setattr(settings, "llm_model", "gpt-test")
@@ -102,7 +96,6 @@ def test_classify_with_openai_parses_valid_response(monkeypatch, sample_email):
     assert "Dinner tonight?" in request["messages"][1]["content"]
 
 
-#
 def test_classify_with_openai_rejects_invalid_category(sample_email):
     mock_client = Mock()
     mock_client.chat.completions.create.return_value = make_openai_response(
@@ -142,7 +135,6 @@ def test_classify_with_local_model_parses_valid_response(monkeypatch, sample_ema
     assert request["timeout"] == 120
 
 
-#
 def test_classify_with_local_model_rejects_malformed_json(sample_email):
     mock_response = Mock()
     mock_response.json.return_value = {"message": {"content": "not-json"}}

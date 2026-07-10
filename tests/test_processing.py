@@ -1,11 +1,9 @@
 import pytest
 from app.config import settings
-from app.constants import NEEDS_REVIEW_LABEL
 from app.models import Classification
 from app.processing import determine_processing_decision, format_action
 
 
-#
 def test_low_confidence_email_goes_to_needs_review(monkeypatch):
     monkeypatch.setattr(settings, "min_confidence", 0.80)
     monkeypatch.setattr(settings, "enable_archiving", True)
@@ -18,12 +16,11 @@ def test_low_confidence_email_goes_to_needs_review(monkeypatch):
 
     decision = determine_processing_decision(classification)
 
-    assert decision.label_name == NEEDS_REVIEW_LABEL
+    assert decision.label_name == settings.review_label
     assert decision.should_archive is False
     assert decision.action == "Low confidence so needs review"
 
 
-#
 def test_high_confidence_email_is_archived_when_archiving_enabled(monkeypatch):
     monkeypatch.setattr(settings, "min_confidence", 0.80)
     monkeypatch.setattr(settings, "enable_archiving", True)
@@ -41,7 +38,6 @@ def test_high_confidence_email_is_archived_when_archiving_enabled(monkeypatch):
     assert decision.action == "Applied label and archived"
 
 
-#
 def test_high_confidence_email_is_not_archived_when_archiving_disabled(monkeypatch):
     monkeypatch.setattr(settings, "min_confidence", 0.80)
     monkeypatch.setattr(settings, "enable_archiving", False)
@@ -59,25 +55,22 @@ def test_high_confidence_email_is_not_archived_when_archiving_disabled(monkeypat
     assert decision.action == "Applied label"
 
 
-#
 def test_format_action_prefixes_dry_run_when_enabled(monkeypatch):
     monkeypatch.setattr(settings, "dry_run", True)
 
     assert format_action("Applied label") == "Applied label (DRY RUN)"
 
 
-#
 def test_format_action_does_not_change_action_when_dry_run_disabled(monkeypatch):
     monkeypatch.setattr(settings, "dry_run", False)
 
     assert format_action("Applied label") == "Applied label"
 
 
-#
 @pytest.mark.parametrize(
     ("confidence", "expected_label", "expected_should_archive", "expected_action"),
     [
-        (0.89, NEEDS_REVIEW_LABEL, False, "Low confidence so needs review"),
+        (0.89, settings.review_label, False, "Low confidence so needs review"),
         (0.90, "Finance", True, "Applied label and archived"),
         (0.91, "Finance", True, "Applied label and archived"),
     ],

@@ -1,10 +1,9 @@
 import pytest
 from pydantic import ValidationError
-from app.constants import NEEDS_REVIEW_LABEL, get_label_names
+from app.config import get_label_names, settings
 from app.models import Classification, ProcessingDecision, ProcessingStats
 
 
-#
 def test_classification_accepts_valid_category():
     classification = Classification(
         category="Orders & Receipts",
@@ -17,7 +16,6 @@ def test_classification_accepts_valid_category():
     assert classification.reason == "Purchase confirmation"
 
 
-#
 def test_classification_rejects_invalid_category():
     with pytest.raises(ValidationError, match="Unknown category"):
         Classification(
@@ -27,13 +25,12 @@ def test_classification_rejects_invalid_category():
         )
 
 
-#
 def test_processing_stats_record_counts_archived_decision():
     stats = ProcessingStats()
     decision = ProcessingDecision(
         label_name="Finance",
         should_archive=True,
-        action="Applied Label + Archived",
+        action="Applied label and archived",
     )
 
     stats.record(decision)
@@ -44,11 +41,10 @@ def test_processing_stats_record_counts_archived_decision():
     assert stats.errors == 0
 
 
-#
 def test_processing_stats_record_counts_needs_review_decision():
     stats = ProcessingStats()
     decision = ProcessingDecision(
-        label_name=NEEDS_REVIEW_LABEL,
+        label_name=settings.review_label,
         should_archive=False,
         action="Needs Review",
     )
@@ -61,7 +57,6 @@ def test_processing_stats_record_counts_needs_review_decision():
     assert stats.errors == 0
 
 
-#
 @pytest.mark.parametrize("category", get_label_names())
 def test_classification_accepts_each_configured_category(category):
     classification = Classification(
