@@ -1,26 +1,21 @@
 from googleapiclient.discovery import Resource
 
 
-#
+# Pull new or preexisting labels using Gmail API.
 def get_or_create_label(
     service: Resource,
     label_name: str,
 ) -> str:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
+    # Retrieve all preexisting labels from Gmail API.
     labels = service.users().labels().list(userId="me").execute().get("labels", [])
 
-    #
+    # Search across preexisting labels.
     for label in labels:
         if label["name"] == label_name:
             return label["id"]
 
-    #
+    # Create new label using Gmail API.
     created_label = (
         service.users()
         .labels()
@@ -36,28 +31,15 @@ def get_or_create_label(
     return created_label["id"]
 
 
-#
+# Create class to cache labels from Gmail API.
 class LabelManager:
-    #
     def __init__(self, service):
-        """
-        Does XYZ.
-        Args: XYZ
-        Returns: XYZ
-        """
 
         self.service = service
         self.cache: dict[str, str] = {}
 
-    #
     def get_label_id(self, label_name: str) -> str:
-        """
-        Does XYZ.
-        Args: XYZ
-        Returns: XYZ
-        """
 
-        #
         if label_name not in self.cache:
             self.cache[label_name] = get_or_create_label(
                 self.service,
@@ -67,17 +49,12 @@ class LabelManager:
         return self.cache[label_name]
 
 
-#
+# Apply label to email using Gmail API.
 def apply_label(
     service: Resource,
     message_id: str,
     label_id: str,
 ) -> None:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     (
         service.users()
@@ -93,16 +70,11 @@ def apply_label(
     )
 
 
-#
+# Remove email from inbox using Gmail API.
 def archive_email(
     service: Resource,
     message_id: str,
 ) -> None:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     (
         service.users()

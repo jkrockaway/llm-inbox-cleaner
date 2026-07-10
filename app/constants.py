@@ -1,4 +1,4 @@
-#
+# Dictionary of label-description pairs for LLM.
 LABELS = {
     "School": "University applications and academic communications",
     "Work": "Direct communications from recruiters and employers (not generic subscriptions)",
@@ -9,16 +9,10 @@ LABELS = {
     "Newsletters": "Recurring newsletters, subscriptions, announcements, and informational content",
 }
 
-#
+# Label for low-confidence emails.
 NEEDS_REVIEW_LABEL = "NEEDS REVIEW"
 
 
-#
+# Converts label-description dictionary to label list.
 def get_label_names() -> list[str]:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
-
     return list(LABELS.keys())

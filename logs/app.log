@@ -261,3 +261,111 @@ AttributeError: 'cached_property' object has no attribute 'completions'
 2026-07-09 11:48:03,180 | INFO | Email ID=19f46e79079a1ea6 | Subject='Upcoming Online Events for MBA Applicants This Month' | Label='Newsletters' | Confidence=0.99 | Action='Dry Run: Applied Label'
 2026-07-09 11:48:04,260 | INFO | Email ID=19f46d248311da25 | Subject='Your Daily Digest for Thu, 7/9 is ready to view' | Label='Orders & Receipts' | Confidence=0.95 | Action='Dry Run: Applied Label'
 2026-07-09 11:48:04,261 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 16:52:44,253 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-09 16:52:44,271 | ERROR | Failed processing email ID=19f48bb254c02296
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,273 | ERROR | Failed processing email ID=19f48bb0774e9871
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,273 | ERROR | Failed processing email ID=19f48b60cb754e33
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,273 | ERROR | Failed processing email ID=19f48a42f7a8f8f8
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,273 | ERROR | Failed processing email ID=19f489efe8fcca9b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | ERROR | Failed processing email ID=19f48814c49f870c
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | ERROR | Failed processing email ID=19f4851795a95923
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | ERROR | Failed processing email ID=19f484d30417125b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | ERROR | Failed processing email ID=19f480ba727927f6
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | ERROR | Failed processing email ID=19f480a4d30c4349
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 36, in run_labeler
+    classification = classify_email(email)
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/llm.py", line 25, in classify_email
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+ValueError: Unknown LLM provider: LLMProvider.OLLAMA
+2026-07-09 16:52:44,274 | INFO | Run complete | Mode=DRY RUN | Processed=0 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-09 16:58:48,647 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-09 16:58:51,453 | INFO | Email ID=19f48bb254c02296 | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=1.00 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:52,422 | INFO | Email ID=19f48bb0774e9871 | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:53,710 | INFO | Email ID=19f48b60cb754e33 | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.99 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:54,773 | INFO | Email ID=19f48a42f7a8f8f8 | Subject='The Duke Fuqua Daytime MBA Application Is Officially Open' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:55,759 | INFO | Email ID=19f489efe8fcca9b | Subject='Auto loans with rates as low as 4.29% APR' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:56,850 | INFO | Email ID=19f48814c49f870c | Subject='Mid-Season Tournament Week Is Here' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:57,890 | INFO | Email ID=19f4851795a95923 | Subject='10 companies to watch right now' | Label='Newsletters' | Confidence=0.99 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:58,796 | INFO | Email ID=19f484d30417125b | Subject='“Data Scientist”: BNP Paribas - Junior Data Scientist posted on 7/8/26' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 16:58:59,802 | INFO | Email ID=19f480ba727927f6 | Subject='ChatGPT - Your plan will not renew' | Label='Finance' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 16:59:01,047 | INFO | Email ID=19f480a4d30c4349 | Subject='Your temporary ChatGPT login code' | Label='Personal' | Confidence=0.99 | Action='Dry Run: Applied Label'
+2026-07-09 16:59:01,048 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 17:04:59,016 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-09 17:05:02,197 | INFO | Email ID=19f48e89304f5323 | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.85 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:03,503 | INFO | Email ID=19f48bb254c02296 | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:04,837 | INFO | Email ID=19f48bb0774e9871 | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:06,323 | INFO | Email ID=19f48b60cb754e33 | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:07,450 | INFO | Email ID=19f48a42f7a8f8f8 | Subject='The Duke Fuqua Daytime MBA Application Is Officially Open' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:08,588 | INFO | Email ID=19f489efe8fcca9b | Subject='Auto loans with rates as low as 4.29% APR' | Label='Finance' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:09,534 | INFO | Email ID=19f48814c49f870c | Subject='Mid-Season Tournament Week Is Here' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:10,374 | INFO | Email ID=19f4851795a95923 | Subject='10 companies to watch right now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:11,238 | INFO | Email ID=19f484d30417125b | Subject='“Data Scientist”: BNP Paribas - Junior Data Scientist posted on 7/8/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:12,166 | INFO | Email ID=19f480ba727927f6 | Subject='ChatGPT - Your plan will not renew' | Label='Orders & Receipts' | Confidence=0.90 | Action='Dry Run: Applied Label'
+2026-07-09 17:05:12,166 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 17:09:27,558 | INFO | Starting application in DRY RUN mode.  No changes will be made.
+2026-07-09 17:09:29,194 | INFO | Email ID=19f48eda31161998 | Subject='You're getting closer to Premier status' | Label='Newsletters' | Confidence=0.85 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:30,194 | INFO | Email ID=19f48e89304f5323 | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.85 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:31,291 | INFO | Email ID=19f48bb254c02296 | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:32,703 | INFO | Email ID=19f48bb0774e9871 | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:33,966 | INFO | Email ID=19f48b60cb754e33 | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:35,109 | INFO | Email ID=19f48a42f7a8f8f8 | Subject='The Duke Fuqua Daytime MBA Application Is Officially Open' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:35,996 | INFO | Email ID=19f489efe8fcca9b | Subject='Auto loans with rates as low as 4.29% APR' | Label='Finance' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:37,055 | INFO | Email ID=19f48814c49f870c | Subject='Mid-Season Tournament Week Is Here' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:38,896 | INFO | Email ID=19f4851795a95923 | Subject='10 companies to watch right now' | Label='Newsletters' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:39,922 | INFO | Email ID=19f484d30417125b | Subject='“Data Scientist”: BNP Paribas - Junior Data Scientist posted on 7/8/26' | Label='Work' | Confidence=0.95 | Action='Dry Run: Applied Label'
+2026-07-09 17:09:39,923 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0

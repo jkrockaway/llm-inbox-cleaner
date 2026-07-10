@@ -1,14 +1,8 @@
 import typer
-from enum import Enum
 from typing import Optional
 from app.config import apply_cli_overrides
 from app.main import run_labeler
-
-
-# Create model provider class.
-class LLMProvider(str, Enum):
-    OLLAMA = "ollama"
-    OPENAI = "openai"
+from app.models import LLMProvider
 
 
 # Create command-line app and configure options.
@@ -42,9 +36,15 @@ def run(
     confidence: Optional[float] = typer.Option(
         0.80,
         "--confidence",
-        help="Override LLM confidence level.",
+        help="Override LLM minimum confidence level.",
         min=0.0,
         max=1.0,
+        show_default=True,
+    ),
+    characters: Optional[int] = typer.Option(
+        2000,
+        "--characters",
+        help="Override email body characters processed.",
         show_default=True,
     ),
     query: Optional[str] = typer.Option(
@@ -58,15 +58,19 @@ def run(
     Classify Gmail messages using an LLM.
     """
 
+    # Apply command-line arguments.
     apply_cli_overrides(
         dry_run=dry_run,
         archive=archive,
         provider=provider,
         model=model,
         confidence=confidence,
+        characters=characters,
         query=query,
         limit=limit,
     )
+
+    # Run email labeling.
     run_labeler()
 
 

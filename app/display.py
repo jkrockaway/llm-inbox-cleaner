@@ -1,46 +1,35 @@
 from app.config import settings
 
 
-#
+# Print stylized summary of pre-run arguments.
 def print_run_configuration() -> None:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
     print()
     print("=" * 75)
     print("LLM Inbox Cleaner")
     print("=" * 75)
-    print(f"Provider:         {settings.llm_provider}")
-    print(f"Model:            {settings.llm_model}")
-    print(f"Email Limit:      {settings.email_limit}")
-    print(f"Dry Run:          {settings.dry_run}")
-    print(f"Archive Emails:   {settings.enable_archiving}")
-    print(f"Min Confidence:   {settings.min_confidence:.2f}")
+    print(f"Dry Run:             {settings.dry_run}")
+    print(f"Archive Emails:      {settings.enable_archiving}")
+    print(f"LLM Provider:        {settings.llm_provider.value}")
+    print(f"LLM Model:           {settings.llm_model}")
+    print(f"LLM Min Confidence:  {settings.min_confidence:.2f}")
+    print(f"Email Query:         {settings.gmail_query}")
+    print(f"Email Limit:         {settings.email_limit}")
     print("=" * 75)
     print()
 
 
-#
+# Print stylized summary of post-run statistics
 def print_run_statistics(
     processed: int, archived: int, needs_review: int, errors: int
 ) -> None:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
     print()
     print("=" * 75)
     if settings.dry_run:
-        print("Dry run complete!  Preliminary stats below.")
+        print("Dry run complete, preliminary stats below!")
     else:
-        print("Run complete!  Stats below.")
+        print("Run complete, summary stats below!")
     print("=" * 75)
     print(f"Processed:     {processed}")
     print(f"Archived:      {archived}")

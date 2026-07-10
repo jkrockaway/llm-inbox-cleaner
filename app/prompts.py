@@ -4,11 +4,6 @@ from app.models import Email
 
 #
 def build_classification_prompt() -> str:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     #
     categories = "\n".join(
@@ -28,10 +23,5 @@ def build_classification_prompt() -> str:
 
 #
 def build_email_prompt(email: Email) -> str:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     return f"Sender: {email.sender}\nSubject: {email.subject}\nBody: {email.body}"

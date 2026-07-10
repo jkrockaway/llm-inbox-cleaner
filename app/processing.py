@@ -7,11 +7,6 @@ from app.models import Classification, ProcessingDecision
 def determine_processing_decision(
     classification: Classification,
 ) -> ProcessingDecision:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     #
     if classification.confidence < settings.min_confidence:
@@ -39,11 +34,6 @@ def determine_processing_decision(
 
 #
 def format_action(action: str) -> str:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
     #
     if settings.dry_run:

@@ -2,43 +2,33 @@ import httpx
 from openai import OpenAI
 from app.prompts import build_classification_prompt, build_email_prompt
 from app.config import settings
-from app.models import Classification, Email
+from app.models import LLMProvider, Classification, Email
 
 
-#
+# Helper function to select LLM.
 def classify_email(email: Email) -> Classification:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
-    if settings.llm_provider == "openai":
+    # Use LLM from OpenAI.
+    if settings.llm_provider == LLMProvider.OPENAI:
         return classify_with_openai(email)
 
-    #
-    if settings.llm_provider == "local":
+    # Use local LLM through Ollama.
+    if settings.llm_provider == LLMProvider.OLLAMA:
         return classify_with_local_model(email)
 
-    #
-    raise ValueError(f"Unknown LLM provider: {settings.llm_provider}")
+    # Raise an error if LLM provider not OpenAI or Ollama.
+    raise ValueError(f"Unknown LLM provider: {settings.llm_provider.value}")
 
 
-#
+# Use OpenAI LLM to classify email.
 def classify_with_openai(email: Email) -> Classification:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
+    # Attach OpenAI API key.
     client = OpenAI(
         api_key=settings.openai_api_key,
     )
 
-    #
+    # Retrieve response using OpenAI API.
     response = client.chat.completions.create(
         model=settings.llm_model,
         response_format={"type": "json_object"},
@@ -54,21 +44,16 @@ def classify_with_openai(email: Email) -> Classification:
         ],
     )
 
-    #
+    # Save formatted response.
     result = response.choices[0].message.content
 
     return Classification.model_validate_json(result)
 
 
-#
+# Use local LLM through Ollama to classify email.
 def classify_with_local_model(email: Email) -> Classification:
-    """
-    Does XYZ.
-    Args: XYZ
-    Returns: XYZ
-    """
 
-    #
+    # Retrieve response using Ollama and local LLM.
     response = httpx.post(
         "http://localhost:11434/api/chat",
         json={
@@ -89,10 +74,10 @@ def classify_with_local_model(email: Email) -> Classification:
         timeout=120,
     )
 
-    #
+    # Prevent request failures.
     response.raise_for_status()
 
-    #
+    # Save formatted response.
     content = response.json()["message"]["content"]
 
     return Classification.model_validate_json(content)

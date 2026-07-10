@@ -1,6 +1,13 @@
 from dataclasses import dataclass
+from enum import Enum
 from pydantic import BaseModel, field_validator
 from app.constants import get_label_names, NEEDS_REVIEW_LABEL
+
+
+# Create LLM provider class.
+class LLMProvider(str, Enum):
+    OPENAI = "openai"
+    OLLAMA = "ollama"
 
 
 #
@@ -22,11 +29,6 @@ class Classification(BaseModel):
 
     #
     def validate_category(cls, value: str) -> str:
-        """
-        Does XYZ.
-        Args: XYZ
-        Returns: XYZ
-        """
 
         #
         if value not in get_label_names():
@@ -56,11 +58,6 @@ class ProcessingStats:
         self,
         decision: ProcessingDecision,
     ) -> None:
-        """
-        Does XYZ.
-        Args: XYZ
-        Returns: XYZ
-        """
 
         #
         self.processed += 1
