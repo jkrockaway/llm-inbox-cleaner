@@ -381,3 +381,39 @@ ValueError: Unknown LLM provider: LLMProvider.OLLAMA
 2026-07-09 22:36:14,745 | INFO | Email ID=19f48bb0774e9871 | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.90 | Action='Dry Run: Applied Label'
 2026-07-09 22:36:16,431 | INFO | Email ID=19f48b60cb754e33 | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Dry Run: Applied Label'
 2026-07-09 22:36:16,431 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 23:50:03,020 | INFO | Starting application in DRY RUN mode.
+2026-07-09 23:50:05,838 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:08,008 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:10,151 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:11,778 | INFO | Subject='Watches for Summer Adventures' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:13,239 | INFO | Subject='Update to our privacy policy and more controls' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:15,181 | INFO | Subject='You're getting closer to Premier status' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:16,791 | INFO | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:18,125 | INFO | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:20,688 | INFO | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=90.00 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:22,633 | INFO | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.99 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:22,634 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 23:50:40,473 | INFO | Starting application in DRY RUN mode.
+2026-07-09 23:50:47,635 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:51,204 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:55,505 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:50:58,142 | INFO | Subject='Watches for Summer Adventures' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:00,013 | INFO | Subject='Update to our privacy policy and more controls' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:02,071 | INFO | Subject='You're getting closer to Premier status' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:03,697 | INFO | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:05,181 | INFO | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:06,924 | INFO | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:08,173 | INFO | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:51:08,174 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-09 23:52:12,793 | INFO | Starting application in DRY RUN mode.
+2026-07-09 23:52:14,923 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:16,777 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:18,196 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:19,200 | INFO | Subject='Watches for Summer Adventures' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:20,977 | INFO | Subject='Update to our privacy policy and more controls' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:21,984 | INFO | Subject='You're getting closer to Premier status' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:23,433 | INFO | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:24,630 | INFO | Subject='Here's your weekly account snapshot' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:26,272 | INFO | Subject='New jobs similar to Lead Data Scientist (Remote)  at Hyatt' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:27,422 | INFO | Subject='ACTION REQUIRED: Complete Your 2026–27 FAFSA Form' | Label='School' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-09 23:52:27,422 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
