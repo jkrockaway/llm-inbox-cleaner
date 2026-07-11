@@ -25,7 +25,7 @@ class Settings(BaseSettings):
 
     labels_file: str = Field(default="labels.json", alias="LABELS_FILE")
 
-    review_label: str = Field(default="NEEDS REVIEW", alias="REVIEW LABEL")
+    review_label: str = Field(default="NEEDS REVIEW", alias="REVIEW_LABEL")
 
     llm_provider: LLMProvider = Field(
         default=LLMProvider.OPENAI,
@@ -37,7 +37,10 @@ class Settings(BaseSettings):
         alias="LLM_MODEL",
     )
 
-    openai_api_key: str = Field(alias="OPENAI_API_KEY")
+    openai_api_key: str | None = Field(
+        default=None,
+        alias="OPENAI_API_KEY",
+    )
 
     min_confidence: float = Field(
         default=0.75,

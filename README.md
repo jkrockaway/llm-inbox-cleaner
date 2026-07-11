@@ -50,13 +50,13 @@ Create a `labels.json` file and a `.env` file in the project root.
 You can start by copying the example configurations:
 
 ```bash
-cp labels.example.json
-cp .env.example.env
+cp labels.example.json labels.json
+cp .env.example .env
 ```
 
 Then, update both files as necessary.
 
-The `labels.json` file initializes labels and descriptions to prompt the LLM with.
+The `labels.json` file defines the available Gmail labels and provides descriptions that help the LLM classify each message.
 
 See below for the provided `labels.example.json` file:
 
@@ -77,7 +77,7 @@ The `.env` file specifies environmental variables.
 See below for the provided `.env.example` file:
 
 ```text
-DRY_RUN=false
+DRY_RUN=true
 ENABLE_ARCHIVING=false
 
 LABELS_FILE=labels.json
@@ -104,7 +104,7 @@ The Gmail API can be configured as follows:
 2. Navigate to **APIs & Services → Library** and enable the **Gmail API**.
 3. Navigate to **APIs & Services → OAuth Consent Screen**, select **External**, complete the required fields, and add the `gmail.modify` scope.
 4. Navigate to **APIs & Services → Credentials** and create a new **OAuth Client ID** for a **Desktop App**.
-4. Download the generated JSON file and save it in the project root as `credentials.json`
+5. Download the generated JSON file and save it in the project root as `credentials.json`
 
 The first time you run the application, a browser window will open requesting permission to access your Gmail account.
 
@@ -156,19 +156,19 @@ Ollama allows you to run language models locally without sending email content t
 ollama --version
 ```
 
- 2. Choose a supported model and pull it locally. For example:
+2. Choose a supported model and pull it locally. For example:
 
 ```bash
 ollama pull llama3.2
 ```
 
- 3. If it is not already running, start the Ollama server:
+3. If it is not already running, start the Ollama server:
 
 ```bash
 ollama serve
 ```
 
-##### 4. Update your `.env` file:
+4. Update your `.env` file:
 
 ```env
 LLM_PROVIDER=ollama
@@ -179,13 +179,13 @@ LLM_MODEL=llama3.2
 
 ### 6. Run the application
 
-Preview the actions in the command line without modifying Gmail:
+Preview actions in the command line without modifying Gmail:
 
 ```bash
 llm-inbox-cleaner --dry-run
 ```
 
-Run application and modify Gmail:
+Run the application and allow it to modify Gmail:
 
 ```bash
 llm-inbox-cleaner
@@ -213,7 +213,7 @@ Environment variables provide persistent defaults, while CLI options allow one-o
 | `GMAIL_QUERY` | ✅ | ❌ | `in:inbox` | Gmail search query used to retrieve emails. |
 | `EMAIL_LIMIT` | ✅ | ✅ | `10` | Maximum number of emails processed per run. |
 
-### CLI Override
+### CLI Overrides
 
 Below are examples of configuration values being overridden at runtime:
 
@@ -314,7 +314,7 @@ The project includes the following unit tests:
 Run the test suite with:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 ## Acknowledgements
