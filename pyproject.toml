@@ -4,6 +4,21 @@ version = "0.1.0"
 description = "A Python CLI that uses large language models to classify, label, and optionally archive Gmail messages."
 readme = "README.md"
 requires-python = ">=3.14"
+
+authors = [
+    { name = "Jeremy Rockaway" }
+]
+
+license = "MIT"
+
+keywords = [
+    "gmail",
+    "llm",
+    "openai",
+    "ollama",
+    "automation",
+]
+
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "google-api-python-client>=2.198.0",
@@ -28,3 +43,6 @@ llm-inbox-cleaner = "app.cli:app"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["app*"]
+
+[tool.uv]
+package = true

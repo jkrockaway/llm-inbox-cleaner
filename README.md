@@ -4,21 +4,22 @@ A Python command-line application that uses LLMs to classify Gmail messages, app
 
 ## Features
 
-- Supports both OpenAI and Ollama models
-- Reads emails directly from the Gmail API
-- Automatically creates and applies labels
-- Optionally archives successfully processed emails
-- Includes a dry-run mode for safe testing
-- Configurable through environment variables and CLI options
-- Includes file logging and processing statistics
-- Unit tested with `pytest`
+- Classify Gmail messages using OpenAI or local Ollama models
+- Automatically apply Gmail labels
+- Configure custom label categories using `labels.json`
+- Route low-confidence classifications to a review label
+- Preview changes safely with dry-run mode
+- Optionally archive labeled emails for "Inbox Zero"
+- Override configuration through the command line
+- Generate structured logs for every run
+- Includes automated unit tests with `pytest`
 
 ## Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone PLACEHOLDER
+git clone https://github.com/jkrockaway/llm-inbox-cleaner.git
 
 cd llm-inbox-cleaner
 ```
