@@ -1,5 +1,7 @@
 from googleapiclient.discovery import Resource
 
+from app.config import settings
+
 
 # Pull new or preexisting labels using Gmail API.
 def get_or_create_label(
@@ -7,26 +9,35 @@ def get_or_create_label(
     label_name: str,
 ) -> str:
 
-    # Retrieve all preexisting labels from Gmail API.
-    labels = service.users().labels().list(userId="me").execute().get("labels", [])
+    # Only modify Gmail during a live run.
+    if not settings.dry_run:
+        # Retrieve all preexisting labels from Gmail API.
+        labels = service.users().labels().list(userId="me").execute().get("labels", [])
 
-    # Search across preexisting labels.
-    for label in labels:
-        if label["name"] == label_name:
-            return label["id"]
+        # Search across preexisting labels.
+        for label in labels:
+            if label["name"] == label_name:
+                return label["id"]
 
-    # Create new label using Gmail API.
-    created_label = (
-        service.users()
-        .labels()
-        .create(
-            userId="me",
-            body={
-                "name": label_name,
-            },
+        # Create new label using Gmail API.
+        created_label = (
+            service.users()
+            .labels()
+            .create(
+                userId="me",
+                body={
+                    "name": label_name,
+                },
+            )
+            .execute()
         )
-        .execute()
-    )
+
+    # Create a dummy label ID.
+    else:
+        created_label = {
+            "id": f"dry-run-{label_name}",
+            "name": label_name,
+        }
 
     return created_label["id"]
 

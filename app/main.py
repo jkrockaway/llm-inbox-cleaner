@@ -61,6 +61,15 @@ def run_labeler() -> None:
                         email.id,
                     )
 
+            # Print dry-run results to command line.
+            else:
+                print()
+                print()
+                print(
+                    f"Subject= {email.subject} | Label={decision.label_name} | Confidence={classification.confidence}"
+                )
+                print()
+
             # Record classification result and processing action.
             logger.info(
                 "Subject='%s' | Label='%s' | Confidence=%.2f | Action='%s'",

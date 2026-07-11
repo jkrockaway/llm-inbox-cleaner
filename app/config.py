@@ -28,19 +28,19 @@ class Settings(BaseSettings):
     review_label: str = Field(default="NEEDS REVIEW", alias="REVIEW LABEL")
 
     llm_provider: LLMProvider = Field(
-        default=LLMProvider.OLLAMA,
+        default=LLMProvider.OPENAI,
         alias="LLM_PROVIDER",
     )
 
     llm_model: str = Field(
-        default="llama3.1:8b",
+        default="gpt-4o-mini",
         alias="LLM_MODEL",
     )
 
     openai_api_key: str = Field(alias="OPENAI_API_KEY")
 
     min_confidence: float = Field(
-        default=0.80,
+        default=0.75,
         alias="MIN_CONFIDENCE",
     )
 

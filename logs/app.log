@@ -2570,3 +2570,285 @@ View job: https://www.linkedin.com/comm/jobs/view/4435954683/?trackingId=eA1zhhe
 2026-07-10 14:18:07,856 | INFO | Subject='You're getting closer to Premier status' | Label='Personal' | Confidence=0.85 | Action='Applied label (DRY RUN)'
 2026-07-10 14:18:09,012 | INFO | Subject='Free samples headed your way! Sign up today!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
 2026-07-10 14:18:09,013 | INFO | Run complete | Mode=DRY RUN | Processed=25 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 19:14:43,168 | INFO | Starting application in LIVE mode.
+2026-07-10 19:14:46,717 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:14:48,941 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:14:50,890 | INFO | Subject='Thank you CH Analysts!' | Label='Personal' | Confidence=0.90 | Action='Applied label'
+2026-07-10 19:14:53,773 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.99 | Action='Applied label'
+2026-07-10 19:14:55,355 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=1.00 | Action='Applied label'
+2026-07-10 19:14:57,249 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Work' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:14:59,050 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=1.00 | Action='Applied label'
+2026-07-10 19:15:00,807 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:15:03,375 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:15:05,518 | INFO | Subject='MLP Mid-Season Finals LIVE on FOX Sunday at 3 p.m. ET' | Label='Newsletters' | Confidence=0.95 | Action='Applied label'
+2026-07-10 19:15:05,518 | INFO | Run complete | Mode=LIVE | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 21:49:24,985 | INFO | Starting application in DRY RUN mode.
+2026-07-10 21:49:27,929 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:29,407 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:31,455 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:33,304 | INFO | Subject='Thank you CH Analysts!' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:35,527 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:36,960 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:38,676 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:40,525 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:42,266 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:44,592 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:49:44,593 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 21:54:04,557 | INFO | Starting application in DRY RUN mode.
+2026-07-10 21:54:05,884 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:07,419 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:08,853 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:10,053 | INFO | Subject='Thank you CH Analysts!' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:11,522 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.98 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:12,642 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:13,871 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:15,021 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:15,960 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:17,098 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:54:17,098 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 21:55:51,658 | INFO | Starting application in DRY RUN mode.
+2026-07-10 21:55:52,774 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:55:53,978 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:55:54,977 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:55:56,623 | INFO | Subject='Thank you CH Analysts!' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:55:57,929 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:55:59,015 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=100.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:56:00,203 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:56:01,151 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:56:02,149 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:56:03,161 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:56:03,161 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 21:59:32,811 | INFO | Starting application in DRY RUN mode.
+2026-07-10 21:59:33,978 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:35,256 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:36,429 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:37,564 | INFO | Subject='Thank you CH Analysts!' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:39,020 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:40,122 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=0.99 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:41,249 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:42,291 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:43,358 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:44,593 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 21:59:44,594 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 22:01:20,864 | INFO | Starting application in LIVE mode.
+2026-07-10 22:01:23,036 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.99 | Action='Applied label'
+2026-07-10 22:01:23,037 | INFO | Run complete | Mode=LIVE | Processed=1 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 22:02:04,601 | INFO | Starting application in LIVE mode.
+2026-07-10 22:02:06,049 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label'
+2026-07-10 22:02:06,050 | INFO | Run complete | Mode=LIVE | Processed=1 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 22:02:26,662 | INFO | Starting application in DRY RUN mode.
+2026-07-10 22:02:27,930 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:29,335 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:30,704 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:32,027 | INFO | Subject='Thank you CH Analysts!' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:33,576 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.98 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:34,937 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=0.99 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:36,174 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:37,175 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:38,487 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:39,598 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:02:39,598 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0
+2026-07-10 22:10:57,660 | INFO | Starting application in DRY RUN mode.
+2026-07-10 22:11:00,304 | ERROR | Failed processing email ID=19f4ea4b82a73fd7
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:01,624 | ERROR | Failed processing email ID=19f4dfa9c15477dc
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:03,561 | ERROR | Failed processing email ID=19f4de15a5b7d0d1
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:04,897 | ERROR | Failed processing email ID=19f4ddd32b2656bd
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:07,380 | ERROR | Failed processing email ID=19f4dc80b3480bf3
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:08,684 | ERROR | Failed processing email ID=19f4db9fe4ecb4ff
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:10,449 | ERROR | Failed processing email ID=19f4db4b37a2c1e8
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:12,235 | ERROR | Failed processing email ID=19f4d737de573b13
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:13,686 | ERROR | Failed processing email ID=19f4d53ef26cb2f6
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:16,125 | ERROR | Failed processing email ID=19f4d3212804935b
+Traceback (most recent call last):
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/main.py", line 45, in run_labeler
+    label_id = label_cache.get_label_id(
+        decision.label_name,
+    )
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 52, in get_label_id
+    self.cache[label_name] = get_or_create_label(
+                             ~~~~~~~~~~~~~~~~~~~^
+        self.service,
+        ^^^^^^^^^^^^^
+        label_name,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jeremyrockaway/Code/llm-inbox-cleaner/app/labels.py", line 37, in get_or_create_label
+    created_label["id"] = label_name
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'created_label' where it is not associated with a value
+2026-07-10 22:11:16,126 | INFO | Run complete | Mode=DRY RUN | Processed=0 | Archived=0 | Needs Review=0 | Errors=10
+2026-07-10 22:16:09,424 | INFO | Starting application in DRY RUN mode.
+2026-07-10 22:16:10,607 | INFO | Subject='Ride Receipt' | Label='Orders & Receipts' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:11,941 | INFO | Subject='Join us for our 1 Year Anniversary @ PG South Michigan!' | Label='Newsletters' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:13,042 | INFO | Subject='You may be a fit for Cushman & Wakefield’s Real Estate Strategy & Analytics Associate role - Actively recruiting' | Label='Work' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:14,193 | INFO | Subject='Thank you CH Analysts!' | Label='Personal' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:15,647 | INFO | Subject='GPT-5.6: Meet Sol, Terra and Luna' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:16,549 | INFO | Subject='Join us! Office Hours for Admitted Students' | Label='School' | Confidence=1.00 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:17,746 | INFO | Subject='Remember, Jeremy, you're invited to make the most of the Chase Mobile® app' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:18,856 | INFO | Subject='“Data Scientist”: Uber Freight - Data Scientist Intern - Fall 2026 posted on 7/9/26' | Label='Work' | Confidence=0.90 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:19,953 | INFO | Subject='A note from CEO, Sarah Levy' | Label='Finance' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:21,069 | INFO | Subject='Your Weekly MBA News & Admissions Advice - July 10, 2026' | Label='Newsletters' | Confidence=0.95 | Action='Applied label (DRY RUN)'
+2026-07-10 22:16:21,069 | INFO | Run complete | Mode=DRY RUN | Processed=10 | Archived=0 | Needs Review=0 | Errors=0

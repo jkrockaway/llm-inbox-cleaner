@@ -25,15 +25,15 @@ def run(
     provider: Optional[LLMProvider] = typer.Option(
         None,
         "--provider",
-        help="Override LLM provider (default: ollama)",
+        help="Override LLM provider (default: openai)",
     ),
     model: Optional[str] = typer.Option(
-        None, "--model", help="Override LLM model (default: llama3.1:8b)"
+        None, "--model", help="Override LLM (default: gpt-4o-mini)"
     ),
     confidence: Optional[float] = typer.Option(
         None,
         "--confidence",
-        help="Override LLM minimum confidence level (default: 0.80)",
+        help="Override LLM minimum confidence level (default: 0.75)",
         min=0.0,
         max=1.0,
     ),

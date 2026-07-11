@@ -1,20 +1,17 @@
 # LLM Inbox Cleaner
 
-A Python command-line application that uses large language models to classify Gmail messages, apply labels, and optionally archive processed emails.
-
-LLM Inbox Cleaner combines the Gmail API with modern LLMs to automate inbox organization while remaining transparent, configurable, and easy to test. It supports both OpenAI-hosted models and locally hosted Ollama models, allowing users to choose between cloud-based and local inference.
+A Python command-line application that uses LLMs to classify Gmail messages, apply labels, and optionally archive processed emails.
 
 ## Features
 
 - Supports both OpenAI and Ollama models
 - Reads emails directly from the Gmail API
-- Automatically creates and applies Gmail labels
+- Automatically creates and applies labels
 - Optionally archives successfully processed emails
-- Routes low-confidence classifications to a `NEEDS REVIEW` label
 - Includes a dry-run mode for safe testing
 - Configurable through environment variables and CLI options
-- Unit tested with `pytest`
 - Includes file logging and processing statistics
+- Unit tested with `pytest`
 
 ## Installation
 
@@ -26,9 +23,11 @@ git clone PLACEHOLDER
 cd llm-inbox-cleaner
 ```
 
+---
+
 ### 2. Install dependencies
 
-This project uses **uv** for dependency and virtual environment management.
+This project uses `uv` for dependency and virtual environment management.
 
 Install the project and its dependencies with:
 
@@ -42,232 +41,275 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-### 3. Configure environment variables
+---
 
-Create a `.env` file in the project root.
+### 3. Configure labels and environment variables
 
-You can start by copying the example configuration:
+Create a `labels.json` file and a `.env` file in the project root.
+
+You can start by copying the example configurations:
 
 ```bash
-cp .env.example .env
+cp labels.example.json
+cp .env.example.env
 ```
 
-Then update the values to match your preferred LLM provider and Gmail configuration.
+Then, update both files as necessary.
+
+The `labels.json` file initializes labels and descriptions to prompt the LLM with.
+
+See below for the provided `labels.example.json` file:
+
+```JSON
+{
+    "School": "University and academic communications",
+    "Work": "Direct communications from recruiters and employers",
+    "Personal": "Friends, family, and personal correspondence",
+    "Orders & Receipts": "Purchase confirmations, receipts, and shipping notifications",
+    "Finance": "Banking, bills, investments, and financial records",
+    "Housing": "Apartment, leasing, moving, and building communications",
+    "Newsletters": "Recurring newsletters, subscriptions, announcements, and informational content"
+}
+```
+
+The `.env` file specifies environmental variables.
+
+See below for the provided `.env.example` file:
+
+```text
+DRY_RUN=false
+ENABLE_ARCHIVING=false
+
+LABELS_FILE=labels.json
+REVIEW_LABEL=REVIEW NEEDED
+
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-4o-mini
+OPENAI_API_KEY=your-api-key-here
+
+MIN_CONFIDENCE=0.75
+MAX_CHARACTERS=2000
+
+GMAIL_QUERY=in:inbox
+EMAIL_LIMIT=10
+```
+
+---
 
 ### 4. Configure Gmail API credentials
 
-Create OAuth credentials through Google Cloud and download the client credentials JSON file.
+The Gmail API can be configured as follows:
 
-Save the file as:
-
-```text
-credentials.json
-```
-
-in the project root.
-
-The application will automatically create a `token.json` file the first time you authenticate.
-
-### 5. Run the application
-
-Preview the actions without modifying Gmail:
-
-```bash
-llm-inbox-cleaner run --dry-run
-```
-
-Process up to 25 emails:
-
-```bash
-llm-inbox-cleaner run --limit 25
-```
-
-Use a local Ollama model:
-
-```bash
-llm-inbox-cleaner run --provider local
-```
-
-## Configuration
-
-The application can be configured through either environment variables or command-line options. Environment variables provide persistent defaults, while CLI options allow one-off overrides without modifying the `.env` file.
-
-| Setting | `.env` | CLI | Description |
-|----------|:------:|:---:|-------------|
-| `LLM_PROVIDER` | ✅ | ✅ | Select the LLM provider (`openai` or `local`) |
-| `LLM_MODEL` | ✅ | ✅ | Model used for classification |
-| `EMAIL_LIMIT` | ✅ | ✅ | Maximum number of emails to process |
-| `MIN_CONFIDENCE` | ✅ | ✅ | Minimum confidence required before automatically labeling an email |
-| `ENABLE_ARCHIVING` | ✅ | ✅ | Archive successfully labeled emails |
-| `DRY_RUN` | ✅ | ✅ | Preview actions without modifying Gmail |
-
-### Example `.env`
-
-```text
-LLM_PROVIDER=openai
-LLM_MODEL=gpt-4.1-mini
-
-EMAIL_LIMIT=25
-MIN_CONFIDENCE=0.85
-
-ENABLE_ARCHIVING=false
-DRY_RUN=true
-```
-
-### CLI Overrides
-
-Any configuration value can be overridden at runtime.
-
-Examples:
-
-```bash
-# Process 10 emails
-llm-inbox-cleaner run --limit 10
-```
-
-```bash
-# Use a local Ollama model
-llm-inbox-cleaner run --provider local
-```
-
-```bash
-# Lower the confidence threshold
-llm-inbox-cleaner run --confidence 0.70
-```
-
-```bash
-# Archive processed emails
-llm-inbox-cleaner run --archive
-```
-
-```bash
-# Preview actions without modifying Gmail
-llm-inbox-cleaner run --dry-run
-```
-
-## Gmail API Setup
-
-LLM Inbox Cleaner uses the Gmail API to retrieve messages, apply labels, and optionally archive processed emails.
-
-### 1. Create a Google Cloud project
-
-Create a new project in Google Cloud Console.
-
-### 2. Enable the Gmail API
-
-Navigate to **APIs & Services → Library** and enable the **Gmail API**.
-
-### 3. Configure the OAuth consent screen
-
-Create an OAuth consent screen for a desktop application.
-
-For personal projects, the **External** user type is sufficient.
-
-### 4. Create OAuth credentials
-
-Navigate to:
-
-**APIs & Services → Credentials**
-
-Create a new **OAuth Client ID** for a **Desktop Application**.
-
-Download the generated JSON file.
-
-### 5. Save the credentials
-
-Rename the downloaded file to:
-
-```text
-credentials.json
-```
-
-and place it in the project root.
-
-### 6. Authenticate
+1. Create a new project in [Google Cloud Console](https://console.cloud.google.com).
+2. Navigate to **APIs & Services → Library** and enable the **Gmail API**.
+3. Navigate to **APIs & Services → OAuth Consent Screen**, select **External**, complete the required fields, and add the `gmail.modify` scope.
+4. Navigate to **APIs & Services → Credentials** and create a new **OAuth Client ID** for a **Desktop App**.
+4. Download the generated JSON file and save it in the project root as `credentials.json`
 
 The first time you run the application, a browser window will open requesting permission to access your Gmail account.
 
-After successful authentication, the application will automatically create:
-
-```text
-token.json
-```
+After successful authentication, the application will automatically create `token.json`.
 
 This file stores your OAuth refresh token so that you do not need to authenticate on every run.
 
-> **Important:** Never commit `credentials.json` or `token.json` to GitHub.## Gmail API Setup
+> **Note:** Keep `credentials.json` and `token.json` private.
 
-## Architecture
+---
 
-The application follows a simple processing pipeline:
+### 5. Configure LLM credentials
 
-```text
-                    Gmail API
-                         │
-                         ▼
-              Retrieve Inbox Messages
-                         │
-                         ▼
-             Build Classification Prompt
-                         │
-                         ▼
-               OpenAI or Ollama Model
-                         │
-                         ▼
-         Validate Structured JSON Response
-                    (Pydantic)
-                         │
-                         ▼
-          Determine Processing Decision
-                         │
-            ┌────────────┴────────────┐
-            ▼                         ▼
-      Apply Gmail Label        Needs Review
-            │
-            ▼
-    Archive (optional)
+This project supports two language model providers:
+
+* **OpenAI** — Uses hosted models through the OpenAI API.
+* **Ollama** — Runs supported models locally on your machine.
+
+Choose the provider that best fits your workflow.
+
+---
+
+#### Using OpenAI
+
+To use OpenAI as the classification provider, you'll need an API key.
+
+Create an account (or sign in) on [OpenAI](https://platform.openai.com).
+
+1. Navigate to the **API Keys** page.
+2. Create a new key.
+3. Copy the generated key and store it somewhere safe (you won't be able to view it again).
+4. Add your API key to your `.env` file.
+
+```bash
+OPENAI_API_KEY=your-api-key-here
 ```
 
-The application is organized into small, focused modules:
+> **Note:** Keep your API key private.
 
-| Module | Responsibility |
-|---------|----------------|
-| `gmail.py` | Retrieve Gmail messages |
-| `llm.py` | Communicate with OpenAI or Ollama |
-| `processing.py` | Determine labeling and archiving decisions |
-| `labels.py` | Create and apply Gmail labels |
-| `models.py` | Pydantic models and validation |
-| `cli.py` | Command-line interface |
+---
 
-## Technology Stack
+#### Using Ollama
 
-| Technology | Purpose |
-|------------|---------|
-| **Python 3.14** | Core application language |
-| **Typer** | Command-line interface |
-| **Pydantic** | Validation of structured LLM responses |
-| **Gmail API** | Email retrieval and label management |
-| **OpenAI API** | Cloud-hosted LLM provider |
-| **Ollama** | Local LLM provider |
-| **pytest** | Unit testing |
-| **uv** | Dependency and virtual environment management |
-| **Rich** | Formatted console output and logging |
+Ollama allows you to run language models locally without sending email content to a hosted API.
+
+1. Install [Ollama](https://ollama.com/download) and verify the installation:
+
+```bash
+ollama --version
+```
+
+ 2. Choose a supported model and pull it locally. For example:
+
+```bash
+ollama pull llama3.2
+```
+
+ 3. If it is not already running, start the Ollama server:
+
+```bash
+ollama serve
+```
+
+##### 4. Update your `.env` file:
+
+```env
+LLM_PROVIDER=ollama
+LLM_MODEL=llama3.2
+```
+
+---
+
+### 6. Run the application
+
+Preview the actions in the command line without modifying Gmail:
+
+```bash
+llm-inbox-cleaner --dry-run
+```
+
+Run application and modify Gmail:
+
+```bash
+llm-inbox-cleaner
+```
+
+---
+
+## Configuration
+
+The application can be configured through environment variables and command-line options.
+
+Environment variables provide persistent defaults, while CLI options allow one-off overrides without modifying the `.env` file.
+
+| Setting | `.env` | CLI | Default | Description |
+|----------|:------:|:---:|---------|-------------|
+| `DRY_RUN` | ✅ | ✅ | `False` | Run the application without modifying Gmail (prints results to command line). |
+| `ENABLE_ARCHIVING` | ✅ | ✅ | `False` | Archive successfully processed emails. |
+| `LABELS_FILE` | ✅ | ❌ | `labels.json` | Path to the JSON file containing classification labels. |
+| `REVIEW_LABEL` | ✅ | ❌ | `NEEDS REVIEW` | Label applied to low-confidence classifications. |
+| `LLM_PROVIDER` | ✅ | ✅ | `openai` | LLM provider (`openai` or `ollama`). |
+| `LLM_MODEL` | ✅ | ✅ | `gpt-4o-mini` | Model used for classification. |
+| `OPENAI_API_KEY` | ✅ | ❌ | N/A | OpenAI API key (keep this private). |
+| `MIN_CONFIDENCE` | ✅ | ✅ | `0.75` | Minimum confidence required for successful classification. |
+| `MAX_CHARACTERS` | ✅ | ❌ | `2000` | Maximum number of email body characters sent to the LLM. |
+| `GMAIL_QUERY` | ✅ | ❌ | `in:inbox` | Gmail search query used to retrieve emails. |
+| `EMAIL_LIMIT` | ✅ | ✅ | `10` | Maximum number of emails processed per run. |
+
+### CLI Override
+
+Below are examples of configuration values being overridden at runtime:
+
+```bash
+# Archive successfully processed emails.
+llm-inbox-cleaner --archive
+```
+
+```bash
+# Use local model through Ollama.
+llm-inbox-cleaner --provider ollama --model llama3.1:8b
+```
+
+```bash
+# Lower the confidence threshold and limit the number of emails processed
+llm-inbox-cleaner --confidence 0.70 --limit 5
+```
+
+The following command can also be used to summarize all available CLI overrides:
+
+```bash
+llm-inbox-cleaner --help
+```
+
+## Structure
+
+```text
+llm-inbox-cleaner
+├── app
+│   ├── __init__.py             
+│   ├── cli.py                  # Initialize command line interface
+│   ├── config.py               # Configure app settings
+│   ├── display.py              # Define display functions
+│   ├── gmail.py                # Connect to Gmail API
+│   ├── labels.py               # Manage Gmail labels
+│   ├── llm.py                  # Query LLM for classification
+│   ├── logger.py               # Set up logging
+│   ├── main.py                 # Run pipeline
+│   ├── models.py               # Define classes
+│   ├── processing.py           # Process emails
+│   └── prompts.py              # Build prompt for LLM
+├── labels.example.json         # Example labels
+├── logs                        # Folder for logs
+├── pyproject.toml              
+├── README.md                   
+├── tests                       
+│   ├── conftest.py             
+│   ├── test_labels.py          
+│   ├── test_llm.py            
+│   ├── test_models.py          
+│   └── test_processing.py      
+└── uv.lock                     
+```
+
+## Pipeline
+
+```text
+
+                    Gmail API
+                        │
+                        ▼
+             Retrieve Inbox Messages
+                        │
+                        ▼
+           Build Classification Prompt
+                        │
+                        ▼
+              OpenAI or Ollama Model
+                        │
+                        ▼
+            Validate Structured Response
+                        │
+                        ▼
+            Determine Processing Decision
+           ┌────────────┴───────────┐
+           │                        │
+    High Confidence           Low Confidence
+    Classification            Classification
+           │                        │
+           ▼                        ▼
+     Apply Category               Apply
+         Label                "Needs Review"
+           │
+           ▼
+    Archive (Optional)
+```
 
 ## Testing
 
-The project includes a comprehensive suite of unit tests covering the core application logic.
+The project includes the following unit tests:
 
-Tests include:
-
-- Processing decision logic
-- Pydantic model validation
 - Gmail label management
-- OpenAI response parsing
-- Ollama response parsing
+- Pydantic model validation
+- LLM response parsing
+- Processing decision logic
 - Confidence threshold edge cases
-- Error handling for malformed LLM responses
-
-External services are mocked to ensure that tests run quickly and deterministically without requiring network access or Gmail authentication.
 
 Run the test suite with:
 
@@ -275,25 +317,11 @@ Run the test suite with:
 pytest
 ```
 
-## Future Improvements
-
-Potential future enhancements include:
-
-- GitHub Actions for continuous integration
-- User-defined classification rules
-- Support for additional email providers
-- Batch email classification
-- Interactive terminal dashboard
-- Classification history and analytics
-- Web interface
-
 ## Acknowledgements
 
-This project was inspired by the growing capabilities of large language models and the opportunity to apply them to everyday productivity tasks.
+This project was heavily inspired by Cole Murray's fantastic [Gmail LLM Labeler](https://github.com/ColeMurray/gmail-llm-labeler) repo.
 
-It also builds upon Google's Gmail API and the excellent Python ecosystem, including Pydantic, Typer, pytest, and Rich.
-
-This project was originally inspired by the Gmail LLM Labeler project by Cole Murray and was substantially extended with support for multiple LLM providers, configurable CLI options, confidence-based processing, comprehensive testing, and additional software engineering improvements.
+Portions of this code and documentation were generated using [ChatGPT](https://openai.com).
 
 ## License
 
